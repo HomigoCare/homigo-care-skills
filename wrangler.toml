@@ -1,0 +1,4 @@
+# Cloudflare Pages configuration for the root Next.js static export
+name = "homigo-care"
+pages_build_output_dir = "out"
+compatibility_date = "2025-01-01"

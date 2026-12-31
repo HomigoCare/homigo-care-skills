@@ -6,8 +6,8 @@ Dual-deliverable healthcare platform (English LTR + Urdu RTL, Light + Dark, offl
 
 | Deliverable | Folder | Live Hosting |
 | --- | --- | --- |
-| **Next.js Web & App Hybrid (Phase 1)** | `/` (root: `app/`, `components/`, `lib/`, `public/`) | **Vercel** |
-| **Standalone HTML / CSS / JS (Phase 1)** | `/HTML/` | **GitHub Pages** |
+| **Next.js Web & App Hybrid (Phase 1)** | `/` (root: `app/`, `components/`, `lib/`, `public/`) | **Cloudflare Pages** |
+| **Standalone HTML / CSS / JS (Phase 1)** | `/HTML/` | **GitHub Pages** (or Cloudflare Pages) |
 
 ## Built-in Typography Studio (Phase 1)
 Both apps include a live **Fonts & size** (`Aa` / `T`) drawer in the top header bar saved in `localStorage`:
@@ -17,19 +17,36 @@ Both apps include a live **Fonts & size** (`Aa` / `T`) drawer in the top header 
 
 ---
 
-## Vercel Deployment (Root Next.js App)
+## Cloudflare Pages Deployment (Root Next.js App)
 
-Import this GitHub repository in [Vercel](https://vercel.com/new). Configuration is pre-set in `vercel.json`:
+`next.config.ts` automatically detects `CF_PAGES=1` (set by Cloudflare Pages) or `NEXT_EXPORT=true` and exports a static build to `./out`. Config is stored in `wrangler.toml` and security/cache headers in `public/_headers`.
 
-- **Framework Preset**: `Next.js`
-- **Root Directory**: `.` (repository root)
-- **Install Command**: `npm install`
-- **Build Command**: `npm run build`
-- **Output Directory**: `.next` (default)
-- **Node.js Version**: `20.x` (recommended)
-- **Environment Variables**: None required for Phase 1 offline local mode. (Phase 4 backend/AI keys can be added later in Vercel → Project Settings → Environment Variables; never commit secrets.)
+### Option A: Connect via GitHub (Auto-deploy on every push)
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select your GitHub account & this repository.
+3. Use these exact build settings:
+   - **Project name**: `homigo-care`
+   - **Production branch**: `main` (or `master`)
+   - **Framework preset**: `Next.js (Static HTML Export)`
+   - **Build command**: `npm run build:cf` *(standard `npm run build` also works because Cloudflare sets `CF_PAGES=1`)*
+   - **Build output directory**: `out`
+   - **Root directory**: *(leave blank / `/`)*
+4. Under **Environment variables (Build)**, add:
+   - `NODE_VERSION` = `20`
+   *(No API keys or secrets are required for Phase 1 offline local mode.)*
+5. Click **Save and Deploy**. Every future push to `main` deploys automatically.
 
-Once imported, every push to your default branch automatically triggers a new Vercel deployment.
+### Option B: Standalone `/HTML/` App on Cloudflare Pages
+You can also create a separate Cloudflare Pages project for the pure HTML app:
+- **Build command**: *(leave blank)*
+- **Build output directory**: `HTML`
+
+### Option C: Deploy via Wrangler CLI
+```bash
+npm install
+npm run build:cf
+npx wrangler pages deploy out
+```
 
 ---
 
@@ -45,19 +62,20 @@ Workflow file: `.github/workflows/deploy-html.yml`
 2. Open **Settings → Actions → General** → under **Workflow permissions**, select **Read and write permissions** and save.
 3. Push/sync your code (or click **Actions → Deploy HTML to GitHub Pages → Run workflow**).
 
-If a workflow fails on GitHub Actions, check the **Actions** tab log — the most common cause is Step 1 or Step 2 not yet enabled on the repository.
-
 ---
 
 ## Local Testing Commands
 
 ```bash
-# Root Next.js app
+# Root Next.js app (Node / Preview)
 npm install
 npm run build
+
+# Root Next.js app (Cloudflare Pages static export -> ./out)
+npm run build:cf
+
+# Unit tests
 npx --yes tsx --test lib/auth-core.test.ts
 npx --yes tsx --test lib/fonts.test.ts
-
-# Standalone HTML unit tests
 node --test HTML/tests/core.test.mjs
 ```

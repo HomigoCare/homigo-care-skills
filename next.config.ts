@@ -1,5 +1,8 @@
 import type {NextConfig} from 'next';
 
+const isStaticExport =
+  process.env.CF_PAGES === '1' || process.env.NEXT_EXPORT === 'true';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   eslint: {
@@ -9,7 +12,9 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   // Allow access to remote image placeholder.
+  // Next.js static export (Cloudflare Pages) requires unoptimized images.
   images: {
+    ...(isStaticExport ? {unoptimized: true} : {}),
     remotePatterns: [
       {
         protocol: 'https',
@@ -19,7 +24,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: 'standalone',
+  ...(isStaticExport
+    ? {output: 'export' as const, trailingSlash: true}
+    : {output: 'standalone' as const}),
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
