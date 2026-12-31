@@ -5,6 +5,28 @@ This file stores the permanent rules extracted from the repository (`HomigoCare/
 
 ---
 
+## 0. Brand Identity (HOMIGO CARE)
+- **App / Brand Name**: `HOMIGO CARE`
+- **Tagline**: `Because Care Begins at Home`
+- **Logo Mark**: 3D house roof sheltering caring hands holding an orange heart with a golden curve inside (saved under `/assets/HOMIGO_assets/`).
+- **Measured Brand Colors** (from `/assets/HOMIGO_assets/README.md`):
+  - Teal: `#0B5764`
+  - Orange: `#FB7A51`
+  - Use white logo versions (`*-white.*`) on dark or teal backgrounds.
+  - Accessibility note: Keep text/UI contrast >= `4.5:1` (body) and `3:1` (large/UI). Check orange `#FB7A51` contrast carefully before using it as text or filled button background.
+- **Assets Location**: `/assets/HOMIGO_assets/`
+  - `masters/` — Transparent PNG originals (color + white, icon, wordmark, tagline, horizontal & stacked lockups)
+  - `website/` — WebP logos, SVG wordmark & tagline, favicons, PWA icons (`192`, `512`, `maskable-512`), `og-image-1200x630.jpg`
+  - `android/res/` — Android drawable/mipmap launcher & splash assets + `play-store-512.png`
+  - `flutter/assets/brand/` — Flutter 1x/2x/3x brand assets
+  - `preview.png` & `README.md`
+- **Important**: The 3D icon is raster (no official vector icon yet); SVG lettering is traced from supplied images.
+- **Dual-Output Architecture**:
+  - `/HTML/` — Standalone pure HTML/CSS/JS mobile-first project (auto-deployed via `.github/workflows/deploy-html.yml` to GitHub Pages).
+  - Root (`/app/`, `/components/`, `/lib/`) — Primary **Next.js 15 + React 19 + TypeScript + Tailwind CSS v4 + Motion (`motion/react`) + Lucide React** web application/website.
+
+---
+
 ## 1. Source Archives Saved in `/skill/`
 - `/skill/raja-web-premium/` — Unified master skill (`SKILL.md`, 4 reference guides, transcripts, frame references, `slop_check.py`, `transitions-state.html`, `transitions-input.html`, `premium-sample.html`)
 - `/skill/raja-web-skills/` — 4 modular skills (`web-design-terms`, `ai-slop-fixes`, `craft-transitions-state`, `craft-transitions-input`, and `README.md`)
