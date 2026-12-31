@@ -17,36 +17,31 @@ Both apps include a live **Fonts & size** (`Aa` / `T`) drawer in the top header 
 
 ---
 
-## Cloudflare Pages Deployment (Root Next.js App)
+## Cloudflare Deployment (Root Next.js App)
 
-`next.config.ts` automatically detects `CF_PAGES=1` (set by Cloudflare Pages) or `NEXT_EXPORT=true` and exports a static build to `./out`. Config is stored in `wrangler.toml` and security/cache headers in `public/_headers`.
+`next.config.ts` automatically detects `WORKERS_CI=1` (Cloudflare Workers Builds), `CF_PAGES=1` (Cloudflare Pages), or `NEXT_EXPORT=true` and exports a static build to `./out`. Config is stored in `wrangler.toml` (`[assets] directory = "./out"`) and security/cache headers in `public/_headers`.
 
-### Option A: Connect via GitHub (Auto-deploy on every push)
-1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select your GitHub account & this repository.
-3. Use these exact build settings:
-   - **Project name**: `homigo-care`
-   - **Production branch**: `main` (or `master`)
-   - **Framework preset**: `Next.js (Static HTML Export)`
-   - **Build command**: `npm run build:cf` *(standard `npm run build` also works because Cloudflare sets `CF_PAGES=1`)*
-   - **Build output directory**: `out`
-   - **Root directory**: *(leave blank / `/`)*
-4. Under **Environment variables (Build)**, add:
-   - `NODE_VERSION` = `20`
-   *(No API keys or secrets are required for Phase 1 offline local mode.)*
-5. Click **Save and Deploy**. Every future push to `main` deploys automatically.
+### Option A: Cloudflare Workers Builds (Default in Cloudflare Dashboard)
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create → Import a repository**.
+2. Use these exact settings:
+   - **Project name**: `homigo-care-skills` *(must match `name` in `wrangler.toml`)*
+   - **Production branch**: `main`
+   - **Build command**: `npm run build` *(or `npm run build:cf`)*
+   - **Deploy command**: `npx wrangler deploy`
+   - **Root directory**: `/`
+3. Click **Save and Deploy**. Every push to `main` deploys automatically.
 
-### Option B: Standalone `/HTML/` App on Cloudflare Pages
-You can also create a separate Cloudflare Pages project for the pure HTML app:
-- **Build command**: *(leave blank)*
-- **Build output directory**: `HTML`
-
-### Option C: Deploy via Wrangler CLI
+### Option B: Cloudflare Pages CLI (Direct Upload)
 ```bash
 npm install
 npm run build:cf
-npx wrangler pages deploy out
+npx wrangler pages deploy out --project-name=homigo-care
 ```
+
+### Option C: Standalone `/HTML/` App on Cloudflare Pages
+You can deploy the pure HTML folder separately with no build step:
+- **Build command**: *(leave blank)*
+- **Build output directory**: `HTML`
 
 ---
 

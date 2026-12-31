@@ -1,4 +1,7 @@
-# Cloudflare Pages configuration for the root Next.js static export
-name = "homigo-care"
-pages_build_output_dir = "out"
+# Cloudflare Workers Static Assets config (works with `npx wrangler deploy`)
+name = "homigo-care-skills"
 compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./out"
+not_found_handling = "404-page"

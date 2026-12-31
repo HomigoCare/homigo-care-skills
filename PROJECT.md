@@ -3,7 +3,7 @@
 ## Status
 - **HTML Phase 1 (`/HTML/`) COMPLETE & VERIFIED** — live Font & Size Studio (5 EN pairings, 6 UR fonts, 3 text scales, `localStorage` persisted), concise EN/UR copy, native mobile bottom-anchored CTAs, fixed GitHub Pages workflow (`.github/workflows/deploy-html.yml`).
 - **Root Next.js Phase 1 (`/` — Cloudflare Pages Ready) COMPLETE & VERIFIED** — distinct architectural layout, live Font & Size Studio drawer (`components/FontPanel.tsx` + `lib/fonts.ts`), split hero with live `0`-based console preview, bento grid, animated `AuthSheet`, `AccountDashboard`, Light/Dark & EN/UR RTL.
-- Removed `/vercel.json`. Added Cloudflare Pages static export support (`CF_PAGES=1` / `npm run build:cf` → `./out`), `/wrangler.toml`, `/public/_headers`, and updated root `/README.md` with Cloudflare Pages + GitHub Pages checklists.
+- Removed `/vercel.json`. Configured Cloudflare Workers Static Assets (`WORKERS_CI=1` / `CF_PAGES=1` / `npm run build:cf` → `./out`, `/wrangler.toml` `[assets]`, `/public/_headers`) and updated root `/README.md` with Cloudflare + GitHub Pages checklists.
 
 ## Plan (Dual Deliverable)
 ### A. Standalone HTML/CSS/JS (`/HTML/` → GitHub Pages)
