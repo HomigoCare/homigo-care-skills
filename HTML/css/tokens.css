@@ -1,0 +1,96 @@
+/* HOMIGO CARE Design Tokens — Single Source of Truth */
+/* Brand colors measured from official HOMIGO CARE assets: Teal #0B5764, Orange #FB7A51 */
+
+:root {
+  color-scheme: light;
+
+  /* 60% Neutral Canvas / 30% Structural Surfaces */
+  --bg: #f3f7f7;
+  --surface: #ffffff;
+  --surface-subtle: #e9f0f1;
+  --ink: #0f2024;
+  --muted: #4b6065;
+  --line: #d4e0e2;
+  --line-strong: #b8cbce;
+
+  /* 10% Brand Accent Budget — High-contrast teal primary */
+  --accent: #0b5764;
+  --accent-hover: #08444e;
+  --accent-soft: #e3f0f2;
+  --accent-ink: #ffffff;
+
+  /* Secondary brand warmth (logo heart / alert emphasis only — AA-safe text tone) */
+  --warm: #fb7a51;
+  --warm-text: #b83d19;
+  --warm-soft: #fff0eb;
+
+  /* Semantic states (always paired with text + icon) */
+  --ok-text: #116244;
+  --ok-soft: #e6f5ee;
+  --err-text: #a51d2a;
+  --err-soft: #fdecef;
+
+  /* Typography */
+  --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-ur: 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-en);
+  --font-body: var(--font-en);
+
+  /* Radii & Spacing */
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 20px;
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2.5rem;
+
+  /* Single-level elevation */
+  --shadow-sm: 0 1px 2px rgba(11, 32, 36, 0.05), 0 8px 24px -16px rgba(11, 87, 100, 0.16);
+  --shadow-sheet: 0 -10px 40px -12px rgba(11, 32, 36, 0.22);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+
+  /* Android safe areas */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #091316;
+  --surface: #112025;
+  --surface-subtle: #172b32;
+  --ink: #ecf3f5;
+  --muted: #9eb3b8;
+  --line: #21373e;
+  --line-strong: #2f4d56;
+
+  --accent: #32a6b8;
+  --accent-hover: #4ab7c8;
+  --accent-soft: #14323a;
+  --accent-ink: #061316;
+
+  --warm: #fb7a51;
+  --warm-text: #ff9c7d;
+  --warm-soft: #311a14;
+
+  --ok-text: #6cd6ab;
+  --ok-soft: #112c22;
+  --err-text: #ff8e99;
+  --err-soft: #34161b;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.28), 0 12px 30px -18px rgba(0, 0, 0, 0.5);
+  --shadow-sheet: 0 -14px 42px -10px rgba(0, 0, 0, 0.6);
+}
+
+html[dir='rtl'] {
+  --font-display: var(--font-ur);
+  --font-body: var(--font-ur);
+}

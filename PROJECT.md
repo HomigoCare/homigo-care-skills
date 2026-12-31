@@ -1,37 +1,43 @@
-# PROJECT.md
+# PROJECT.md — HOMIGO CARE
 
 ## Status
-- Repository skills loaded and permanently stored in `/skill/` and `/memory/MEMORY.md`.
-- Real **HOMIGO CARE** brand assets extracted and saved in `/assets/HOMIGO_assets/` (90 files).
-- Waiting for user's product idea/requirements before building.
+- **Phase 1 (`HTML/`) COMPLETE & VERIFIED** (splash, language/theme chooser, 3-slide onboarding with editorial photography, role gate, Patient/Doctor/Nurse/Admin real local auth, demo OTP, recovery, first-run Admin setup, zero-fake-count hub, Quick Guide & Terms/Security drawers).
+- Ready for **Phase 2 — Patient Panel** approval.
 
 ## Plan
-- Pending user brief (after brief: restate idea, users, MVP, ask max 5 essential questions, show short plan for screens/data/design, wait for approval).
+- Phase 1: DONE (`HTML/` foundation + design system + real local auth/role flow).
+- Phase 2: Patient Panel (intake form, CNIC upload via IndexedDB, live search/voice/filter, booking & ETA, voice/media chat, Health Passport 3D flip card + QR, local AI Q&A helper).
+- Phase 3: Doctor & Nurse Panels (credentials upload, paid onboarding & payment verification, services, requests, feedback).
+- Phase 4: Admin Panel, Policies & Screen-by-Screen Guide hub.
+- Phase 5: Root Next.js 15 + React 19 + TypeScript + Tailwind v4 + Motion version + final QA + zip package.
 
-## Design Tokens
+## Design Tokens (Active in `HTML/css/tokens.css`)
 - **Brand**: `HOMIGO CARE` — *"Because Care Begins at Home"*
-- **Measured Brand Colors** (from `/assets/HOMIGO_assets/README.md`):
-  - Teal: `#0B5764`
-  - Orange: `#FB7A51`
-- Full token scale (light/dark surfaces, single primary accent, fluid `clamp()` type scale, radius, spacing) will be finalized once the product brief is approved.
-- Baseline spacing reference from `ai-slop-fixes`: `--r: 12px`, `--s1: 0.5rem`, `--s2: 1rem`, `--s3: 2.5rem`.
+- **Primary Accent**: Teal `#0B5764` (light) / `#32A6B8` (dark)
+- **Secondary Warmth**: Orange `#FB7A51` (logo mark / alert emphasis; AA-safe `#B83D19` light / `#FF9C7D` dark for text)
+- **Light Surfaces**: `--bg: #F3F7F7`, `--surface: #FFFFFF`, `--ink: #0F2024`, `--muted: #4B6065`, `--line: #D4E0E2`
+- **Dark Surfaces**: `--bg: #091316`, `--surface: #112025`, `--ink: #ECF3F5`, `--muted: #9EB3B8`, `--line: #21373E`
+- **Typography**: `Plus Jakarta Sans` (EN) + `Noto Sans Arabic` (UR RTL); fluid `clamp()` sizing; `tabular-nums`.
+- **Shape & Motion**: `--r: 14px`, `--r-lg: 20px`, `12px` buttons, `40–46px` touch targets, View Transitions dark mode ink-wipe, `prefers-reduced-motion` support.
+- **Iconography**: Single unified offline Lucide-style SVG icon set (`HTML/js/icons.js`, `1.75px` stroke).
 
 ## Done
-- Fetched and inspected full repo tree from `HomigoCare/homigo-care-skills`.
-- Downloaded, extracted, and read `raja-web-skills.zip` (4 skills + `README.md` + `slop_check.py` + demos).
-- Downloaded, extracted, and read `raja-web-premium.skill` (unified skill + references + `premium-sample.html`).
-- Verified `roznamcha-premium.html` in repo root is identical to `premium-sample.html`.
-- Saved full skill files in `/skill/` and consolidated rules in `/memory/MEMORY.md` and `/skill/INDEX.md`.
-- Downloaded and extracted `HOMIGO_CARE_assets (1).zip` into `/assets/HOMIGO_assets/` (90 files: `masters/`, `website/`, `android/`, `flutter/`, `preview.png`, `README.md`).
-- Inspected `preview.png`, `og-image-1200x630.jpg`, and `README.md`; recorded exact brand name, tagline, and colors.
-- Created `HTML/` folder (`README.md`, `.nojekyll`) for the standalone HTML/CSS/JS build.
-- Created `.github/workflows/deploy-html.yml` to deploy `./HTML` to GitHub Pages on push to `main`.
+- Loaded all repository skills into `/skill/` and `/memory/MEMORY.md`.
+- Extracted official HOMIGO CARE brand assets into `/assets/HOMIGO_assets/` and copied web logos/icons into `/HTML/assets/brand/`.
+- Generated 3 editorial healthcare onboarding photographs and copied into `/HTML/assets/images/`.
+- Built complete multi-file Phase 1 in `/HTML/` (`index.html`, `manifest.webmanifest`, `css/tokens.css`, `css/app.css`, `js/core.js`, `js/icons.js`, `js/i18n.js`, `js/store.js`, `js/app.js`, `tests/core.test.mjs`).
+- Passed 9/9 unit tests (`node --test HTML/tests/core.test.mjs`) and `slop_check.py HTML/index.html` (`No mechanical warnings.`).
+- Verified in headless Chromium (`playwright-cli`) at `1440x900` and `390x844`, Light & Dark, EN (LTR) & UR (RTL), Patient signup → Demo OTP → reload persistence → Admin first-time setup with strictly real counts (`Total: 2, Patients: 1, Doctors: 0, Nurses: 0, Admins: 1`). Fixed showcase scrim brightness, removed unused hidden splash `<img>`, and fixed `.brand-wordmark` CSS specificity so the wordmark renders sharply on mobile & desktop.
 
 ## Pending
-- User to enable GitHub Pages once on GitHub: Settings → Pages → Source: **GitHub Actions**.
-- User to share the HOMIGO CARE project/system idea to build (dual target: standalone mobile-first HTML/CSS/JS app in `HTML/` + root Next.js/React/TypeScript app).
-- Copy needed web icons/logos from `/assets/HOMIGO_assets/website/` into `/public/` (and `HTML/assets/` for static version) when building.
+- Phase 2: Patient Panel (full intake, CNIC upload, doctors/services discovery, bookings/ETA, local voice/media chat, 3D Health Passport card + QR, local trainable AI helper).
+- Phase 3: Doctor & Nurse Panels.
+- Phase 4: Admin Panel, Policies & Screen-by-Screen Guides.
+- Phase 5: Root Next.js/React/TS version + final zip export.
+- User one-time GitHub setting: Settings → Pages → Source: **GitHub Actions**.
 
 ## Bugs / Notes
-- `slop_check.py` is a heuristic scan for single HTML files only; rules 2–9 and 14 must always be audited manually as well.
-- `search_web` did not index `HomigoCare/homigo-care-skills`, so the repo was accessed directly via GitHub API / raw URLs.
+- Offline local storage works on a single device for real logic testing, NOT cross-device sync or real SMS/payment processing.
+- Demo OTP is explicitly labeled for offline testing; PIN is hashed with per-user salt via Web Crypto SHA-256 (with FNV-1a fallback for non-HTTPS `file://`).
+- `slop_check.py` only inspects single HTML files mechanically; all 15 AI-slop rules were also reviewed manually across CSS/JS views.
+- Note on Google Fonts: `Plus Jakarta Sans` and `Noto Sans Arabic` load from Google Fonts when online and gracefully fall back to crisp system fonts offline.
