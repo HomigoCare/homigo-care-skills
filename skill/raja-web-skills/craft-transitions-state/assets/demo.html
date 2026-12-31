@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>craft-transitions-state demo</title>
+<style>*{box-sizing:border-box}body{font:16px system-ui;margin:0 auto;max-width:420px;padding:16px;background:#fff;color:#16181d}
+section{border:1px solid #8884;border-radius:14px;padding:14px;margin:12px 0}h2{font-size:14px;margin:0 0 10px}
+button,input{font:inherit;min-height:40px;border-radius:10px;border:1px solid #888;background:transparent;color:inherit;padding:6px 14px}
+:focus-visible{outline:3px solid #2f5bea;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}</style><body>
+<style>
+html.dark body{background:#14161a;color:#eee}
+::view-transition-old(root){animation:none}::view-transition-new(root){animation:ink .6s ease-out}
+@keyframes ink{from{clip-path:circle(0 at 50% 0)}to{clip-path:circle(150% at 50% 0)}}
+#od{display:flex;font:700 40px system-ui;height:1em;line-height:1;overflow:hidden}#od span{display:flex;flex-direction:column;height:max-content;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:10px;background:#8882;margin:6px 0;transition:transform .15s,box-shadow .15s}
+.lift{transform:scale(1.03);box-shadow:0 10px 24px #0004}.grip{cursor:grab;touch-action:none;padding:8px}
+#av{display:flex;border:0}#av i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#9bb8ff;color:#000;display:grid;place-items:center;border:2px solid #fff;margin-left:-16px;transition:margin .25s}#av i:first-child{margin:0}#av:hover i+i,#av:focus i+i{margin-left:6px}
+#ts{position:relative;height:56px;transition:height .3s}#ts div{position:absolute;inset:0 0 auto;height:48px;padding:12px;border-radius:12px;background:#dde4ff;color:#000;transition:.3s;transform:translateY(calc(var(--i)*7px)) scale(calc(1 - var(--i)*.05));z-index:calc(3 - var(--i))}
+#ts.open{height:170px}#ts.open div{transform:translateY(calc(var(--i)*56px))}
+.sw{position:relative;overflow:hidden;border-radius:10px}.sw .act{position:absolute;right:0;top:0;bottom:0;width:90px;background:#c92a3f;color:#fff}.sw .front{position:relative;background:#e8e8ee;color:#000;padding:12px;transition:transform .2s;touch-action:pan-y;display:flex;justify-content:space-between}.sw.open .front{transform:translateX(-90px)}
+#ck circle,#ck path{fill:none;stroke:#2f5bea;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}#ck.go circle{animation:d .5s forwards}#ck.go path{animation:d .3s .5s forwards}@keyframes d{to{stroke-dashoffset:0}}
+#car{position:relative;height:110px}#car div{position:absolute;left:35%;width:30%;height:90px;top:10px;border-radius:12px;background:#f0d9c4;color:#000;display:grid;place-items:center;transition:.35s}
+.col{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s,opacity .3s}.col>div{overflow:hidden;min-height:0}.col.gone{grid-template-rows:0fr;opacity:0}
+</style>
+<section><h2>1 Dark mode wipe</h2><button id="th">Toggle theme</button></section>
+<section><h2>2 Number odometer</h2><div id="od" role="img"></div><button id="odb">New number</button></section>
+<section><h2>3 Text decode</h2><h3 id="dc" aria-label="Your ride is here"><span aria-hidden="true">Your ride is here</span></h3><button id="dcb">Play</button></section>
+<section><h2>4 Drag lift</h2><div id="list"></div></section>
+<section><h2>5 Avatar fan-out</h2><div id="av" tabindex="0" aria-label="3 people going"><i>A</i><i>H</i><i>S</i></div></section>
+<section><h2>6 Toast stack</h2><div id="ts" role="status"><div style="--i:0">Package delivered</div><div style="--i:1">Payment received</div><div style="--i:2">New message</div></div><button id="tsb" aria-expanded="false">Expand</button></section>
+<section><h2>7 Swipe actions</h2><div class="sw" id="sw"><button class="act" inert>Delete</button><div class="front">7:15 Gym <button id="swb" aria-expanded="false">⋯</button></div></div></section>
+<section><h2>8 Checkmark draw</h2><svg id="ck" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" pathLength="1"/><path d="M17 29l8 8 15-17" pathLength="1"/></svg> <button id="ckb">Pay</button> <span id="cks" role="status"></span></section>
+<section><h2>9 Carousel depth</h2><div id="car"><div>Chai</div><div>Latte</div><div>Mocha</div></div><button id="prev">Previous</button> <button id="next">Next</button></section>
+<section><h2>10 Delete collapse</h2><div id="del"></div><button id="undo" hidden>Undo</button></section>
+<script>
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion: reduce)');
+$('#th').onclick=()=>{const f=()=>document.documentElement.classList.toggle('dark');document.startViewTransition?document.startViewTransition(f):f()};
+function odo(n){const el=$('#od'),s=n.toLocaleString('en-US');el.setAttribute('aria-label',s);
+ if(el.children.length!==s.length)el.innerHTML=[...s].map(c=>/\d/.test(c)?'<span aria-hidden="true">'+[...'0123456789'].map(d=>'<b>'+d+'</b>').join('')+'</span>':'<span aria-hidden="true"><b>'+c+'</b></span>').join('');
+ el.offsetHeight;[...s].forEach((c,i)=>{if(/\d/.test(c))el.children[i].style.transform=`translateY(-${c}em)`})}
+odo(8250);$('#odb').onclick=()=>odo(1000+Math.floor(Math.random()*9000));
+let dt;$('#dcb').onclick=()=>{const out=$('#dc span'),t=$('#dc').getAttribute('aria-label');clearInterval(dt);if(rm.matches){out.textContent=t;return}let n=0;dt=setInterval(()=>{out.textContent=[...t].map((c,i)=>i<n||c===' '?c:'#%<=*79'[Math.random()*7|0]).join('');if(n>t.length)clearInterval(dt);n+=.5},25)};
+const list=$('#list');['Home','Gym','Office'].forEach(name=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<span><span class="grip" aria-hidden="true">≡</span>${name}</span><span><button aria-label="Move ${name} up">↑</button> <button aria-label="Move ${name} down">↓</button></span>`;list.append(r);
+ const [u,d]=r.querySelectorAll('button'),g=r.querySelector('.grip');u.onclick=()=>r.previousElementSibling&&list.insertBefore(r,r.previousElementSibling);d.onclick=()=>r.nextElementSibling&&list.insertBefore(r.nextElementSibling,r);
+ g.onpointerdown=e=>{e.preventDefault();r.classList.add('lift');const move=ev=>{const after=[...list.children].find(c=>c!==r&&ev.clientY<c.getBoundingClientRect().top+c.offsetHeight/2);list.insertBefore(r,after||null)};const up=()=>{r.classList.remove('lift');removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
+$('#tsb').onclick=e=>e.target.setAttribute('aria-expanded',$('#ts').classList.toggle('open'));
+const sw=$('#sw'),act=sw.querySelector('.act'),open=v=>{sw.classList.toggle('open',v);act.inert=!v;$('#swb').setAttribute('aria-expanded',v)};let x0=null;
+$('#swb').onclick=()=>open(!sw.classList.contains('open'));sw.querySelector('.front').onpointerdown=e=>x0=e.clientX;sw.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)open(e.clientX<x0);x0=null};act.onclick=()=>{sw.hidden=true};
+$('#ckb').onclick=()=>{const c=$('#ck');c.classList.remove('go');c.getBoundingClientRect();c.classList.add('go');$('#cks').textContent='Paid (demo)'};
+let k=1;const cards=[...$('#car').children],draw=()=>cards.forEach((c,i)=>{let o=(i-k+3)%3;if(o===2)o=-1;c.style.transform=`translateX(${o*105}%) scale(${o?.8:1})`;c.style.filter=o?'blur(2px)':'none'});draw();$('#next').onclick=()=>{k=(k+1)%3;draw()};$('#prev').onclick=()=>{k=(k+2)%3;draw()};
+let last;['Milk','Eggs'].forEach(n=>{const r=document.createElement('div');r.className='col';r.innerHTML=`<div><div class="row">${n}<button>Delete</button></div></div>`;$('#del').append(r);r.querySelector('button').onclick=()=>{r.classList.add('gone');r.inert=true;last=r;$('#undo').hidden=false}});
+$('#undo').onclick=()=>{last.classList.remove('gone');last.inert=false;$('#undo').hidden=true};
+</script>
+</body></html>
