@@ -1,43 +1,45 @@
 # PROJECT.md — HOMIGO CARE
 
 ## Status
-- **Phase 1 (`HTML/`) COMPLETE & VERIFIED** (splash, language/theme chooser, 3-slide onboarding with editorial photography, role gate, Patient/Doctor/Nurse/Admin real local auth, demo OTP, recovery, first-run Admin setup, zero-fake-count hub, Quick Guide & Terms/Security drawers).
-- Ready for **Phase 2 — Patient Panel** approval.
+- **HTML Phase 1 (`/HTML/`) UPDATED & VERIFIED** — upgraded typography (`Plus Jakarta Sans` + `DM Sans` + `Noto Naskh Arabic`), dramatically tightened EN/UR copy, fixed GitHub Pages workflow (`build` + `deploy`, `enablement: true`, `main`/`master`).
+- **Root Next.js Phase 1 (`/` — Vercel Ready) COMPLETE & VERIFIED** — distinct modern architectural layout (3-zone top bar, split hero with live `0`-based console preview, asymmetric bento grid, slide-over animated `AuthSheet` with `motion/react` `layoutId` tabs, `AccountDashboard`, EN/UR RTL, Light/Dark `@custom-variant dark`).
+- Added `/vercel.json` for automatic zero-config Vercel deployments on Git push.
 
-## Plan
-- Phase 1: DONE (`HTML/` foundation + design system + real local auth/role flow).
-- Phase 2: Patient Panel (intake form, CNIC upload via IndexedDB, live search/voice/filter, booking & ETA, voice/media chat, Health Passport 3D flip card + QR, local AI Q&A helper).
-- Phase 3: Doctor & Nurse Panels (credentials upload, paid onboarding & payment verification, services, requests, feedback).
-- Phase 4: Admin Panel, Policies & Screen-by-Screen Guide hub.
-- Phase 5: Root Next.js 15 + React 19 + TypeScript + Tailwind v4 + Motion version + final QA + zip package.
+## Plan (Dual Deliverable)
+### A. Standalone HTML/CSS/JS (`/HTML/` → GitHub Pages)
+- Phase 1: DONE (Splash, Language/Theme, Onboarding, Role Gate, Real Local Auth/Demo OTP/Recovery, Admin Setup, Zero-fake Hub, concise copy & upgraded fonts).
+- Phase 2: Patient Panel (intake, CNIC upload via IndexedDB, search/voice/filter, booking & ETA, voice/media chat, 3D Health Passport + QR, local AI helper).
+- Phase 3: Doctor & Nurse Panels (licenses, fee/payment verification, services, requests, feedback).
+- Phase 4: Admin Panel, Policies & Screen-by-Screen Guides + zip export.
 
-## Design Tokens (Active in `HTML/css/tokens.css`)
+### B. Modern Next.js 15 / React 19 / TypeScript / Tailwind v4 / Motion (`/` → Vercel)
+- Phase 1: DONE (Distinct modern web shell, interactive live workspace preview, bento grid, animated Auth Drawer, local real auth/OTP/recovery, Admin first-run setup, zero-fake counts, EN/UR RTL, Light/Dark).
+- Phase 2: Patient Panel, 3D Health Passport & Local AI Q&A.
+- Phase 3: Doctor & Nurse Workspaces + Payment Verification.
+- Phase 4: Admin Console, Fee/Policy CMS, Screen-by-Screen Guides & Backend/Cloud Sync readiness.
+
+## Design Tokens (Active)
 - **Brand**: `HOMIGO CARE` — *"Because Care Begins at Home"*
 - **Primary Accent**: Teal `#0B5764` (light) / `#32A6B8` (dark)
-- **Secondary Warmth**: Orange `#FB7A51` (logo mark / alert emphasis; AA-safe `#B83D19` light / `#FF9C7D` dark for text)
-- **Light Surfaces**: `--bg: #F3F7F7`, `--surface: #FFFFFF`, `--ink: #0F2024`, `--muted: #4B6065`, `--line: #D4E0E2`
-- **Dark Surfaces**: `--bg: #091316`, `--surface: #112025`, `--ink: #ECF3F5`, `--muted: #9EB3B8`, `--line: #21373E`
-- **Typography**: `Plus Jakarta Sans` (EN) + `Noto Sans Arabic` (UR RTL); fluid `clamp()` sizing; `tabular-nums`.
-- **Shape & Motion**: `--r: 14px`, `--r-lg: 20px`, `12px` buttons, `40–46px` touch targets, View Transitions dark mode ink-wipe, `prefers-reduced-motion` support.
-- **Iconography**: Single unified offline Lucide-style SVG icon set (`HTML/js/icons.js`, `1.75px` stroke).
+- **Secondary Warmth**: Orange `#FB7A51` (logo mark / subtle highlights; AA-safe `#B83D19` light / `#FF9C7D` dark for text)
+- **Typography**: `Plus Jakarta Sans` (Display EN) + `DM Sans` (Body EN) + `Noto Naskh Arabic` (UR RTL).
+- **Motion**: View Transitions ink-wipe in `HTML/`, `motion/react` springs & `layoutId` pills in Next.js, full `prefers-reduced-motion` support.
+- **Iconography**: Single unified SVG icon set (`HTML/js/icons.js` & `lucide-react`).
 
 ## Done
-- Loaded all repository skills into `/skill/` and `/memory/MEMORY.md`.
-- Extracted official HOMIGO CARE brand assets into `/assets/HOMIGO_assets/` and copied web logos/icons into `/HTML/assets/brand/`.
-- Generated 3 editorial healthcare onboarding photographs and copied into `/HTML/assets/images/`.
-- Built complete multi-file Phase 1 in `/HTML/` (`index.html`, `manifest.webmanifest`, `css/tokens.css`, `css/app.css`, `js/core.js`, `js/icons.js`, `js/i18n.js`, `js/store.js`, `js/app.js`, `tests/core.test.mjs`).
-- Passed 9/9 unit tests (`node --test HTML/tests/core.test.mjs`) and `slop_check.py HTML/index.html` (`No mechanical warnings.`).
-- Verified in headless Chromium (`playwright-cli`) at `1440x900` and `390x844`, Light & Dark, EN (LTR) & UR (RTL), Patient signup → Demo OTP → reload persistence → Admin first-time setup with strictly real counts (`Total: 2, Patients: 1, Doctors: 0, Nurses: 0, Admins: 1`). Fixed showcase scrim brightness, removed unused hidden splash `<img>`, and fixed `.brand-wordmark` CSS specificity so the wordmark renders sharply on mobile & desktop.
+- Tightened `HTML/js/i18n.js` copy across all screens (short, clear, zero clutter) and upgraded fonts in `HTML/index.html` & `HTML/css/tokens.css`.
+- Rewrote `.github/workflows/deploy-html.yml` with explicit `build` + `deploy` jobs, `enablement: true`, `main`/`master` branch trigger, and `HTML/index.html` check.
+- Added `/vercel.json` for automatic Vercel Next.js deployment.
+- Updated `metadata.json` (`HOMIGO CARE`) and copied official brand/image assets to `/public/brand/` and `/public/images/`.
+- Built distinct modern root Next.js Phase 1 (`app/layout.tsx`, `app/globals.css`, `app/page.tsx`, `lib/auth-core.ts`, `lib/auth-core.test.ts`, `lib/local-store.ts`, `lib/copy.ts`, `components/AuthSheet.tsx`, `components/AccountDashboard.tsx`, `components/HomigoApp.tsx`).
+- Passed 9/9 HTML unit tests + 5/5 Next.js TS unit tests + `slop_check.py HTML/index.html` + `compile_applet` build + zero lint errors in all new/modified files (1 pre-existing warning/error remains in untouched template file `hooks/use-mobile.ts`).
+- Verified BOTH apps in headless Chromium (desktop `1440x900` + mobile `390x844`, Light & Dark, EN & UR RTL, Auth drawer, zero horizontal overflow, zero console errors).
 
 ## Pending
-- Phase 2: Patient Panel (full intake, CNIC upload, doctors/services discovery, bookings/ETA, local voice/media chat, 3D Health Passport card + QR, local trainable AI helper).
-- Phase 3: Doctor & Nurse Panels.
-- Phase 4: Admin Panel, Policies & Screen-by-Screen Guides.
-- Phase 5: Root Next.js/React/TS version + final zip export.
-- User one-time GitHub setting: Settings → Pages → Source: **GitHub Actions**.
+- One-time GitHub setup by user: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write** (required for automatic Pages deployment).
+- One-time Vercel setup by user: Import GitHub repository in Vercel (framework auto-detected as Next.js via `vercel.json`).
+- User to choose next step: **HTML Phase 2** OR **Next.js Phase 2** (Patient Panel + Health Passport).
 
 ## Bugs / Notes
-- Offline local storage works on a single device for real logic testing, NOT cross-device sync or real SMS/payment processing.
-- Demo OTP is explicitly labeled for offline testing; PIN is hashed with per-user salt via Web Crypto SHA-256 (with FNV-1a fallback for non-HTTPS `file://`).
-- `slop_check.py` only inspects single HTML files mechanically; all 15 AI-slop rules were also reviewed manually across CSS/JS views.
-- Note on Google Fonts: `Plus Jakarta Sans` and `Noto Sans Arabic` load from Google Fonts when online and gracefully fall back to crisp system fonts offline.
+- `hooks/use-mobile.ts` (untouched starter template file) reports 1 `react-hooks/set-state-in-effect` ESLint error; `next.config.ts` skips ESLint during build so Vercel builds pass cleanly.
+- Next.js emits a harmless dev warning about `metadataBase` not set for OpenGraph URLs (`http://localhost:3000` fallback); can be set once the final Vercel domain is known.

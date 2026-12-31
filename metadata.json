@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "HOMIGO CARE",
+  "description": "Because Care Begins at Home — Verified doctors, registered nurses, and digital health records.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
