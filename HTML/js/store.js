@@ -27,12 +27,16 @@ function writeJson(key, value) {
 }
 
 export function getPrefs() {
-  return readJson(STORAGE_KEYS.prefs, {
+  return {
     lang: 'en',
     theme: 'light',
     langChosen: false,
     onboardingDone: false,
-  });
+    fontEn: 'clinical',
+    fontUr: 'nastaliq',
+    fontScale: 'md',
+    ...readJson(STORAGE_KEYS.prefs, {}),
+  };
 }
 
 export function savePrefs(partial) {

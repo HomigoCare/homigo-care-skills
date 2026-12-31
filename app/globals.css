@@ -5,29 +5,87 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    font-family: var(--font-body), system-ui, sans-serif;
+    font-family: var(--font-body-en), system-ui, sans-serif;
+    line-height: 1.55;
   }
 
   html[dir='rtl'] body {
-    font-family: var(--font-ur), system-ui, sans-serif;
-    line-height: 1.75;
+    font-family: var(--font-ur-ui), system-ui, sans-serif;
+    line-height: 1.7;
   }
 
   h1, h2, h3 {
-    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-family: var(--font-display-en), var(--font-body-en), system-ui, sans-serif;
     text-wrap: balance;
+    letter-spacing: -0.025em;
   }
 
   html[dir='rtl'] h1,
   html[dir='rtl'] h2,
   html[dir='rtl'] h3 {
-    font-family: var(--font-ur), system-ui, sans-serif;
+    font-family: var(--font-ur-display), var(--font-ur-ui), system-ui, sans-serif;
     letter-spacing: 0;
+    line-height: 1.95;
+    padding-block: 0.04em;
+  }
+
+  /* Modern non-calligraphic Urdu fonts get tight crisp headline rhythm */
+  html[dir='rtl'][data-font-ur='plex'] h1,
+  html[dir='rtl'][data-font-ur='plex'] h2,
+  html[dir='rtl'][data-font-ur='plex'] h3,
+  html[dir='rtl'][data-font-ur='cairo'] h1,
+  html[dir='rtl'][data-font-ur='cairo'] h2,
+  html[dir='rtl'][data-font-ur='cairo'] h3,
+  html[dir='rtl'][data-font-ur='vazirmatn'] h1,
+  html[dir='rtl'][data-font-ur='vazirmatn'] h2,
+  html[dir='rtl'][data-font-ur='vazirmatn'] h3,
+  html[dir='rtl'][data-font-ur='naskh'] h1,
+  html[dir='rtl'][data-font-ur='naskh'] h2,
+  html[dir='rtl'][data-font-ur='naskh'] h3 {
+    line-height: 1.38 !important;
+    padding-block: 0;
+  }
+
+  html[dir='rtl'][data-font-ur='plex'] .font-ur-editorial,
+  html[dir='rtl'][data-font-ur='cairo'] .font-ur-editorial,
+  html[dir='rtl'][data-font-ur='vazirmatn'] .font-ur-editorial,
+  html[dir='rtl'][data-font-ur='naskh'] .font-ur-editorial {
+    font-family: var(--font-ur-display), var(--font-ur-ui), system-ui, sans-serif;
+    line-height: 1.45 !important;
+  }
+
+  /* Crisp UI chrome font lock in Urdu so buttons, nav, inputs, and labels align cleanly */
+  html[dir='rtl'] button,
+  html[dir='rtl'] nav,
+  html[dir='rtl'] input,
+  html[dir='rtl'] select,
+  html[dir='rtl'] label,
+  html[dir='rtl'] footer {
+    font-family: var(--font-ur-ui), system-ui, sans-serif;
+  }
+
+  /* Brand wordmark and Latin/numeric tokens stay sharp in English type */
+  .font-latin,
+  code,
+  [dir='ltr'] {
+    font-family: var(--font-body-en), system-ui, sans-serif;
+    letter-spacing: normal;
+  }
+
+  .font-brand {
+    font-family: var(--font-display-en), system-ui, sans-serif !important;
+    letter-spacing: -0.02em;
+  }
+
+  .font-ur-editorial {
+    font-family: var(--font-ur-display), var(--font-ur-ui), system-ui, sans-serif;
+    line-height: 2;
   }
 
   :focus-visible {

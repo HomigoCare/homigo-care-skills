@@ -31,9 +31,10 @@
   --err-soft: #fdecef;
 
   /* Typography */
-  --font-display-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-body-en: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-ur: 'Noto Naskh Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-display-en: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body-en: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-ur-display: 'Noto Nastaliq Urdu', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-ur-ui: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-display: var(--font-display-en);
   --font-body: var(--font-body-en);
 
@@ -92,6 +93,6 @@
 }
 
 html[dir='rtl'] {
-  --font-display: var(--font-ur);
-  --font-body: var(--font-ur);
+  --font-display: var(--font-ur-display);
+  --font-body: var(--font-ur-ui);
 }

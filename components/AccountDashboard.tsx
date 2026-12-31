@@ -77,9 +77,11 @@ export default function AccountDashboard({ user, lang, onUpdate, onSignOut }: Pr
           <p className="text-xs font-semibold text-[#0b5764] dark:text-[#32a6b8]">
             {t.roleLabel[user.role]}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mt-1">{user.name}</h1>
+          <h1 className={lang === 'ur' ? 'text-[1.75rem] sm:text-[2.15rem] font-bold leading-[1.9] mt-1' : 'text-3xl sm:text-4xl font-extrabold tracking-tight mt-1'}>
+            {user.name}
+          </h1>
           <p className="text-sm text-[#4b6065] dark:text-[#9eb3b8] mt-1 tabular-nums">
-            <span dir="ltr">{maskPhone(user.phone)}</span> · {user.city} ·{' '}
+            <span dir="ltr" className="font-latin">{maskPhone(user.phone)}</span> · {user.city} ·{' '}
             {user.status === 'pending' ? (lang === 'ur' ? 'زیرِ جائزہ' : 'Pending review') : (lang === 'ur' ? 'فعال' : 'Active')}
           </p>
         </div>
@@ -123,8 +125,8 @@ export default function AccountDashboard({ user, lang, onUpdate, onSignOut }: Pr
               key={String(label)}
               className="rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] p-4"
             >
-              <p className="text-2xl font-bold tabular-nums text-[#0e2024] dark:text-white">{val}</p>
-              <p className="text-xs text-[#4b6065] dark:text-[#9eb3b8] mt-0.5">{label}</p>
+              <p className="font-latin text-2xl font-bold tabular-nums text-[#0e2024] dark:text-white leading-tight">{val}</p>
+              <p className="text-xs text-[#4b6065] dark:text-[#9eb3b8] mt-1">{label}</p>
             </div>
           ))}
         </div>

@@ -214,14 +214,14 @@ export default function AuthSheet({ open, role, lang, onClose, onRoleChange, onA
             exit={{ x: lang === 'ur' ? '-100%' : '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full md:max-w-md h-[90dvh] md:h-full overflow-y-auto rounded-t-3xl md:rounded-none bg-white dark:bg-[#0d1c20] border-t md:border-t-0 md:border-s border-[#d4e0e2] dark:border-[#21373e] p-6 flex flex-col gap-5"
+            className="w-full md:max-w-md max-h-[90dvh] md:h-full overflow-y-auto rounded-t-3xl md:rounded-none bg-white dark:bg-[#0d1c20] border-t md:border-t-0 md:border-s border-[#d4e0e2] dark:border-[#21373e] px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-6 flex flex-col gap-4 sm:gap-5"
           >
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-[#0b5764] dark:text-[#32a6b8]">
                   {t.roleLabel[role]}
                 </p>
-                <h2 className="text-2xl font-bold tracking-tight text-[#0e2024] dark:text-[#ebf3f5]">
+                <h2 className={`font-bold text-[#0e2024] dark:text-[#ebf3f5] ${lang === 'ur' ? 'text-[1.4rem] leading-[1.95]' : 'text-2xl tracking-tight leading-tight'}`}>
                   {step === 'otp'
                     ? t.otpTitle
                     : step === 'recovery'
@@ -254,7 +254,7 @@ export default function AuthSheet({ open, role, lang, onClose, onRoleChange, onA
                       setError('');
                       setMode('signin');
                     }}
-                    className={`relative py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`relative min-h-[38px] text-xs font-semibold rounded-lg transition-colors whitespace-nowrap flex items-center justify-center cursor-pointer ${
                       role === r
                         ? 'text-[#0e2024] dark:text-white'
                         : 'text-[#4b6065] dark:text-[#9eb3b8]'

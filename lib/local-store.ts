@@ -1,6 +1,7 @@
 'use client';
 
 import type { LocalUser, UserRole } from './auth-core';
+import type { FontEnId, FontScaleId, FontUrId } from './fonts';
 
 const KEYS = {
   users: 'homigo_next_users_v1',
@@ -11,6 +12,9 @@ const KEYS = {
 export interface Prefs {
   lang: 'en' | 'ur';
   theme: 'light' | 'dark';
+  fontEn: FontEnId;
+  fontUr: FontUrId;
+  fontScale: FontScaleId;
 }
 
 export interface Session {
@@ -35,7 +39,14 @@ function write<T>(key: string, value: T): void {
 }
 
 export function getPrefs(): Prefs {
-  return read<Prefs>(KEYS.prefs, { lang: 'en', theme: 'light' });
+  return {
+    lang: 'en',
+    theme: 'light',
+    fontEn: 'clinical',
+    fontUr: 'nastaliq',
+    fontScale: 'md',
+    ...read<Partial<Prefs>>(KEYS.prefs, {}),
+  };
 }
 
 export function savePrefs(patch: Partial<Prefs>): Prefs {

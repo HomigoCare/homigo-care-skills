@@ -1,9 +1,9 @@
 # PROJECT.md — HOMIGO CARE
 
 ## Status
-- **HTML Phase 1 (`/HTML/`) UPDATED & VERIFIED** — upgraded typography (`Plus Jakarta Sans` + `DM Sans` + `Noto Naskh Arabic`), dramatically tightened EN/UR copy, fixed GitHub Pages workflow (`build` + `deploy`, `enablement: true`, `main`/`master`).
-- **Root Next.js Phase 1 (`/` — Vercel Ready) COMPLETE & VERIFIED** — distinct modern architectural layout (3-zone top bar, split hero with live `0`-based console preview, asymmetric bento grid, slide-over animated `AuthSheet` with `motion/react` `layoutId` tabs, `AccountDashboard`, EN/UR RTL, Light/Dark `@custom-variant dark`).
-- Added `/vercel.json` for automatic zero-config Vercel deployments on Git push.
+- **HTML Phase 1 (`/HTML/`) COMPLETE & VERIFIED** — live Font & Size Studio (5 EN pairings, 6 UR fonts, 3 text scales, `localStorage` persisted), concise EN/UR copy, native mobile bottom-anchored CTAs, fixed GitHub Pages workflow (`.github/workflows/deploy-html.yml`).
+- **Root Next.js Phase 1 (`/` — Vercel Ready) COMPLETE & VERIFIED** — distinct architectural layout, live Font & Size Studio drawer (`components/FontPanel.tsx` + `lib/fonts.ts`), split hero with live `0`-based console preview, bento grid, animated `AuthSheet`, `AccountDashboard`, Light/Dark & EN/UR RTL.
+- Added `/vercel.json` and root `/README.md` with complete Vercel import settings and GitHub Pages checklist.
 
 ## Plan (Dual Deliverable)
 ### A. Standalone HTML/CSS/JS (`/HTML/` → GitHub Pages)
@@ -22,7 +22,7 @@
 - **Brand**: `HOMIGO CARE` — *"Because Care Begins at Home"*
 - **Primary Accent**: Teal `#0B5764` (light) / `#32A6B8` (dark)
 - **Secondary Warmth**: Orange `#FB7A51` (logo mark / subtle highlights; AA-safe `#B83D19` light / `#FF9C7D` dark for text)
-- **Typography**: `Plus Jakarta Sans` (Display EN) + `DM Sans` (Body EN) + `Noto Naskh Arabic` (UR RTL).
+- **Typography Studio (User-selectable)**: Default `Manrope` + `IBM Plex Sans` (EN) and `Noto Nastaliq Urdu` + `IBM Plex Sans Arabic` (UR RTL). Also includes 4 more EN pairings (`Outfit/Inter`, `Sora/Work Sans`, `Poppins/Nunito`, `Montserrat/DM Sans`), 5 more UR fonts (`Gulzar`, `IBM Plex Arabic`, `Cairo`, `Vazirmatn`, `Noto Naskh`), and 3 text scales (`93%`, `100%`, `108%`).
 - **Motion**: View Transitions ink-wipe in `HTML/`, `motion/react` springs & `layoutId` pills in Next.js, full `prefers-reduced-motion` support.
 - **Iconography**: Single unified SVG icon set (`HTML/js/icons.js` & `lucide-react`).
 
@@ -32,8 +32,8 @@
 - Added `/vercel.json` for automatic Vercel Next.js deployment.
 - Updated `metadata.json` (`HOMIGO CARE`) and copied official brand/image assets to `/public/brand/` and `/public/images/`.
 - Built distinct modern root Next.js Phase 1 (`app/layout.tsx`, `app/globals.css`, `app/page.tsx`, `lib/auth-core.ts`, `lib/auth-core.test.ts`, `lib/local-store.ts`, `lib/copy.ts`, `components/AuthSheet.tsx`, `components/AccountDashboard.tsx`, `components/HomigoApp.tsx`).
-- Passed 9/9 HTML unit tests + 5/5 Next.js TS unit tests + `slop_check.py HTML/index.html` + `compile_applet` build + zero lint errors in all new/modified files (1 pre-existing warning/error remains in untouched template file `hooks/use-mobile.ts`).
-- Verified BOTH apps in headless Chromium (desktop `1440x900` + mobile `390x844`, Light & Dark, EN & UR RTL, Auth drawer, zero horizontal overflow, zero console errors).
+- Passed 9/9 HTML unit tests + 5/5 Next.js TS unit tests + `compile_applet` build + zero lint errors in all new/modified files (1 pre-existing error remains in untouched template file `hooks/use-mobile.ts`).
+- Verified BOTH apps in headless Chromium (desktop `1440x900` + mobile `390x844`, Light & Dark, EN & UR RTL) — all 4 fonts verified loaded, crisp Nastaliq rendering with zero descender clipping, native mobile bottom-anchored flow buttons, zero horizontal overflow, zero console errors.
 
 ## Pending
 - One-time GitHub setup by user: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write** (required for automatic Pages deployment).

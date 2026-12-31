@@ -29,6 +29,18 @@ import {
   clearSession,
   getStorageReadyState,
 } from './store.js';
+import {
+  DEFAULT_FONT_EN,
+  DEFAULT_FONT_SCALE,
+  DEFAULT_FONT_UR,
+  EN_FONTS,
+  FONT_SCALES,
+  UR_FONTS,
+  applyTypographyAttrs,
+  ensureAllFontsLoaded,
+  resolveFontEn,
+  resolveFontUr,
+} from './fonts.js';
 
 const SLIDE_IMAGES = [
   './assets/images/onboarding-home-care.jpg',
@@ -48,6 +60,9 @@ const state = {
   screen: 'splash', // splash | language | onboarding | role | auth | otp | recovery | home
   lang: 'en',
   theme: 'light',
+  fontEn: DEFAULT_FONT_EN,
+  fontUr: DEFAULT_FONT_UR,
+  fontScale: DEFAULT_FONT_SCALE,
   slideIndex: 0,
   proExpanded: false,
   selectedRole: 'patient',
@@ -59,7 +74,7 @@ const state = {
   otpSecondsLeft: 0,
   recoverySuccess: false,
   activeUserId: null,
-  modal: null, // null | 'guide' | 'policy' | 'edit-profile' | 'signout'
+  modal: null, // null | 'guide' | 'policy' | 'fonts' | 'edit-profile' | 'signout'
 };
 
 function escapeHtml(value) {
@@ -165,8 +180,8 @@ function renderTopBar() {
           <img class="brand-wordmark" src="${wordmark}" alt="HOMIGO CARE">
         </button>
         <div class="topbar-actions">
-          <button type="button" class="btn-icon" id="btn-open-guide" aria-label="${t(state.lang, 'guideTitle')}" title="${t(state.lang, 'guideTitle')}">
-            ${icon('book-open', 18)}
+          <button type="button" class="btn-icon" id="btn-open-fonts" aria-label="${state.lang === 'ur' ? 'فونٹ اور سائز' : 'Fonts & size'}" title="${state.lang === 'ur' ? 'فونٹ اور سائز' : 'Fonts & size'}">
+            ${icon('type', 18)}
           </button>
           <button type="button" class="btn-lang" id="btn-toggle-lang" aria-label="${t(state.lang, 'langSwitchAria')}">
             ${t(state.lang, 'langSwitch')}
@@ -184,7 +199,7 @@ function renderFooter() {
   return `
     <footer class="app-footer">
       <div class="footer-inner">
-        <span>${t(state.lang, 'footerNote')}</span>
+        <span class="footer-brand">${t(state.lang, 'footerNote')}</span>
         <div class="footer-links">
           <button type="button" class="text-link" id="btn-footer-guide">${t(state.lang, 'guideTitle')}</button>
           <button type="button" class="text-link" id="btn-footer-policy">${t(state.lang, 'policyTitle')}</button>
@@ -239,16 +254,16 @@ function renderLanguageScreen() {
     <main class="stage">
       <div class="split-layout view-enter">
         ${renderShowcase(0)}
-        <section class="work-panel">
-          <div class="card">
-            <div class="section-kicker">${t(state.lang, 'brand')}</div>
+        <section class="work-panel work-panel-flow">
+          <div class="card flow-card">
+            <div class="section-kicker" style="font-family:var(--font-display-en);letter-spacing:0.01em;">${t(state.lang, 'brand')}</div>
             <h1>${t(state.lang, 'langTitle')}</h1>
             <p class="subtitle">${t(state.lang, 'langSubtitle')}</p>
 
             <div class="choice-grid" role="group" aria-label="${t(state.lang, 'langTitle')}">
               <button type="button" class="choice-card" id="pick-en" aria-pressed="${state.lang === 'en'}">
                 <div>
-                  <strong>${t(state.lang, 'langEnTitle')}</strong>
+                  <strong style="font-family:var(--font-display-en);">${t(state.lang, 'langEnTitle')}</strong>
                   <small>${t(state.lang, 'langEnDesc')}</small>
                 </div>
                 <span class="choice-check">${icon('check', 14)}</span>
@@ -256,8 +271,8 @@ function renderLanguageScreen() {
 
               <button type="button" class="choice-card" id="pick-ur" aria-pressed="${state.lang === 'ur'}">
                 <div>
-                  <strong>${t(state.lang, 'langUrTitle')}</strong>
-                  <small>${t(state.lang, 'langUrDesc')}</small>
+                  <strong style="font-family:var(--font-ur-display);line-height:1.85;">${t(state.lang, 'langUrTitle')}</strong>
+                  <small style="font-family:var(--font-ur-ui);">${t(state.lang, 'langUrDesc')}</small>
                 </div>
                 <span class="choice-check">${icon('check', 14)}</span>
               </button>
@@ -272,9 +287,11 @@ function renderLanguageScreen() {
               </div>
             </div>
 
-            <button type="button" class="btn btn-primary btn-block" id="btn-lang-continue" style="margin-top:1.5rem;">
-              ${t(state.lang, 'continue')} ${icon(state.lang === 'ur' ? 'arrow-left' : 'arrow-right', 18)}
-            </button>
+            <div class="flow-bottom">
+              <button type="button" class="btn btn-primary btn-block" id="btn-lang-continue">
+                ${t(state.lang, 'continue')} ${icon(state.lang === 'ur' ? 'arrow-left' : 'arrow-right', 18)}
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -291,8 +308,8 @@ function renderOnboarding() {
     <main class="stage">
       <div class="split-layout view-enter">
         ${renderShowcase(state.slideIndex)}
-        <section class="work-panel">
-          <div class="card ob-card ob-card-desktop-hide-photo">
+        <section class="work-panel work-panel-flow">
+          <div class="card ob-card ob-card-desktop-hide-photo flow-card">
             <div class="ob-media">
               <img src="${img}" alt="${escapeHtml(slide.title)}" referrerpolicy="no-referrer">
             </div>
@@ -301,7 +318,7 @@ function renderOnboarding() {
                 <span class="section-kicker" style="margin:0;">${escapeHtml(slide.kicker)}</span>
                 <button type="button" class="btn-ghost" id="btn-ob-skip">${t(state.lang, 'skip')}</button>
               </div>
-              <h1 style="margin-top:0.75rem;">${escapeHtml(slide.title)}</h1>
+              <h1 style="margin-top:0.5rem;">${escapeHtml(slide.title)}</h1>
               <p class="subtitle">${escapeHtml(slide.body)}</p>
 
               <div class="ob-dots" role="tablist" aria-label="Onboarding steps">
@@ -310,14 +327,16 @@ function renderOnboarding() {
                 `).join('')}
               </div>
 
-              <div class="ob-actions">
-                <button type="button" class="btn" id="btn-ob-prev" ${state.slideIndex === 0 ? 'disabled' : ''}>
-                  ${icon(state.lang === 'ur' ? 'chevron-right' : 'chevron-left', 18)} ${t(state.lang, 'back')}
-                </button>
-                <button type="button" class="btn btn-primary" id="btn-ob-next">
-                  ${isLast ? t(state.lang, 'obFinish') : t(state.lang, 'next')}
-                  ${icon(state.lang === 'ur' ? 'arrow-left' : 'arrow-right', 18)}
-                </button>
+              <div class="flow-bottom">
+                <div class="ob-actions">
+                  <button type="button" class="btn" id="btn-ob-prev" ${state.slideIndex === 0 ? 'disabled' : ''}>
+                    ${icon(state.lang === 'ur' ? 'chevron-right' : 'chevron-left', 18)} ${t(state.lang, 'back')}
+                  </button>
+                  <button type="button" class="btn btn-primary" id="btn-ob-next">
+                    ${isLast ? t(state.lang, 'obFinish') : t(state.lang, 'next')}
+                    ${icon(state.lang === 'ur' ? 'arrow-left' : 'arrow-right', 18)}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -332,8 +351,8 @@ function renderRoleGate() {
     <main class="stage">
       <div class="split-layout view-enter">
         ${renderShowcase(1)}
-        <section class="work-panel">
-          <div class="card">
+        <section class="work-panel work-panel-flow">
+          <div class="card flow-card">
             <div class="section-kicker">${t(state.lang, 'roleEyebrow')}</div>
             <h1>${t(state.lang, 'roleTitle')}</h1>
             <p class="subtitle">${t(state.lang, 'roleSubtitle')}</p>
@@ -391,9 +410,11 @@ function renderRoleGate() {
               </div>
             ` : ''}
 
-            <div class="row-between" style="margin-top:1.25rem;">
-              <button type="button" class="text-link" id="btn-role-lang">${icon('globe', 15)} ${t(state.lang, 'changeLangLink')}</button>
-              <button type="button" class="text-link" id="btn-role-intro">${t(state.lang, 'viewOnboarding')}</button>
+            <div class="flow-bottom">
+              <div class="row-between">
+                <button type="button" class="text-link" id="btn-role-lang">${icon('globe', 15)} ${t(state.lang, 'changeLangLink')}</button>
+                <button type="button" class="text-link" id="btn-role-intro">${t(state.lang, 'viewOnboarding')}</button>
+              </div>
             </div>
           </div>
         </section>
@@ -840,6 +861,72 @@ function renderModal() {
         </div>
       `).join('')}
     </div>`;
+  } else if (state.modal === 'fonts') {
+    ensureAllFontsLoaded();
+    const isUr = state.lang === 'ur';
+    const activeEn = resolveFontEn(state.fontEn);
+    const activeUr = resolveFontUr(state.fontUr);
+    title = isUr ? 'فونٹ اور سائز' : 'Fonts & size';
+    bodyHtml = `
+      <div class="modal-sections">
+        <div class="font-preview-box">
+          <div dir="ltr" style="text-align:left;">
+            <strong style="display:block;font-size:1.1rem;color:var(--ink);font-family:${activeEn.displayFamily};">Home care, verified.</strong>
+            <span style="display:block;font-size:0.78rem;color:var(--muted);margin-top:2px;font-family:${activeEn.bodyFamily};">Doctors, nurses &amp; Health Passport on one calm platform.</span>
+          </div>
+          <div class="font-preview-sep" dir="rtl" style="text-align:right;">
+            <strong style="display:block;font-size:1.1rem;color:var(--ink);font-family:${activeUr.displayFamily};line-height:${activeUr.isCalligraphic ? '1.95' : '1.4'};">گھر پر معیاری دیکھ بھال</strong>
+            <span style="display:block;font-size:0.78rem;color:var(--muted);margin-top:2px;font-family:${activeUr.uiFamily};line-height:1.7;">ڈاکٹرز، نرسز اور ہیلتھ ریکارڈ ایک صاف پلیٹ فارم پر۔</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-group-label">${isUr ? 'ٹیکسٹ سائز' : 'Text size'}</div>
+          <div class="font-scale-row">
+            ${FONT_SCALES.map((sc) => `
+              <button type="button" class="font-scale-btn" data-font-scale="${sc.id}" aria-pressed="${state.fontScale === sc.id}">
+                ${isUr ? sc.labelUr : sc.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="font-group-label">${isUr ? 'انگلش فونٹس' : 'English fonts'}</div>
+          <div class="font-option-list">
+            ${EN_FONTS.map((f) => `
+              <button type="button" class="font-option-btn" dir="ltr" data-font-en="${f.id}" aria-pressed="${state.fontEn === f.id}">
+                <span>
+                  <span class="font-option-title" style="font-family:${f.displayFamily};">${escapeHtml(f.label)}</span>
+                  <span class="font-option-meta" style="font-family:${f.bodyFamily};">${escapeHtml(f.meta)}</span>
+                </span>
+                ${state.fontEn === f.id ? icon('check', 16) : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="font-group-label">${isUr ? 'اردو فونٹس' : 'Urdu fonts'}</div>
+          <div class="font-option-list">
+            ${UR_FONTS.map((f) => `
+              <button type="button" class="font-option-btn" data-font-ur="${f.id}" aria-pressed="${state.fontUr === f.id}">
+                <span style="text-align:start;">
+                  <span class="font-option-title" dir="rtl" style="font-family:${f.displayFamily};line-height:${f.isCalligraphic ? '1.9' : '1.4'};">${escapeHtml(f.labelUr)}</span>
+                  <span class="font-option-meta" dir="ltr" style="font-family:var(--font-body-en);">${escapeHtml(f.label)}</span>
+                </span>
+                ${state.fontUr === f.id ? icon('check', 16) : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="row-between" style="padding-top:0.25rem;">
+          <button type="button" class="btn" id="btn-font-reset">${icon('rotate-ccw', 15)} ${isUr ? 'ڈیفالٹ' : 'Reset'}</button>
+          <button type="button" class="btn btn-primary" id="btn-modal-done" style="flex:1;">${isUr ? 'مکمل' : 'Done'}</button>
+        </div>
+      </div>
+    `;
   } else if (state.modal === 'policy') {
     title = t(state.lang, 'policyTitle');
     bodyHtml = `<div class="modal-sections">
@@ -905,8 +992,42 @@ function renderModal() {
 
   document.getElementById('btn-modal-close')?.addEventListener('click', closeModal);
   document.getElementById('btn-modal-cancel')?.addEventListener('click', closeModal);
+  document.getElementById('btn-modal-done')?.addEventListener('click', closeModal);
   document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
     if (e.target.id === 'modal-backdrop') closeModal();
+  });
+
+  document.querySelectorAll('[data-font-scale]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.fontScale = btn.dataset.fontScale;
+      savePrefs({ fontScale: state.fontScale });
+      applyTypographyAttrs(state.fontEn, state.fontUr, state.fontScale);
+      renderModal();
+    });
+  });
+  document.querySelectorAll('[data-font-en]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.fontEn = btn.dataset.fontEn;
+      savePrefs({ fontEn: state.fontEn });
+      applyTypographyAttrs(state.fontEn, state.fontUr, state.fontScale);
+      renderModal();
+    });
+  });
+  document.querySelectorAll('[data-font-ur]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.fontUr = btn.dataset.fontUr;
+      savePrefs({ fontUr: state.fontUr });
+      applyTypographyAttrs(state.fontEn, state.fontUr, state.fontScale);
+      renderModal();
+    });
+  });
+  document.getElementById('btn-font-reset')?.addEventListener('click', () => {
+    state.fontEn = DEFAULT_FONT_EN;
+    state.fontUr = DEFAULT_FONT_UR;
+    state.fontScale = DEFAULT_FONT_SCALE;
+    savePrefs({ fontEn: state.fontEn, fontUr: state.fontUr, fontScale: state.fontScale });
+    applyTypographyAttrs(state.fontEn, state.fontUr, state.fontScale);
+    renderModal();
   });
 
   document.getElementById('btn-confirm-signout')?.addEventListener('click', () => {
@@ -956,9 +1077,9 @@ function bindEvents() {
       go('role');
     }
   });
+  document.getElementById('btn-open-fonts')?.addEventListener('click', () => openModal('fonts'));
   document.getElementById('btn-toggle-lang')?.addEventListener('click', toggleLang);
   document.getElementById('btn-toggle-theme')?.addEventListener('click', toggleThemeWithWipe);
-  document.getElementById('btn-open-guide')?.addEventListener('click', () => openModal('guide'));
   document.getElementById('btn-footer-guide')?.addEventListener('click', () => openModal('guide'));
   document.getElementById('btn-footer-policy')?.addEventListener('click', () => openModal('policy'));
 
@@ -1357,7 +1478,11 @@ function init() {
   const prefs = getPrefs();
   state.lang = prefs.lang === 'ur' ? 'ur' : 'en';
   state.theme = prefs.theme === 'dark' ? 'dark' : 'light';
+  state.fontEn = prefs.fontEn || DEFAULT_FONT_EN;
+  state.fontUr = prefs.fontUr || DEFAULT_FONT_UR;
+  state.fontScale = prefs.fontScale || DEFAULT_FONT_SCALE;
   applyRootAttrs();
+  applyTypographyAttrs(state.fontEn, state.fontUr, state.fontScale);
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && state.modal) closeModal();

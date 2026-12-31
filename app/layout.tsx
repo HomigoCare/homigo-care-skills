@@ -1,25 +1,32 @@
 import type { Metadata } from 'next';
-import { DM_Sans, Plus_Jakarta_Sans, Noto_Naskh_Arabic } from 'next/font/google';
+import { Manrope, IBM_Plex_Sans, Noto_Nastaliq_Urdu, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display-en',
   display: 'swap',
 });
 
-const dmSans = DM_Sans({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
+  variable: '--font-body-en',
   display: 'swap',
 });
 
-const notoNaskh = Noto_Naskh_Arabic({
+const notoNastaliq = Noto_Nastaliq_Urdu({
   subsets: ['arabic'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-ur',
+  variable: '--font-ur-display',
+  display: 'swap',
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ur-ui',
   display: 'swap',
 });
 
@@ -50,11 +57,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${dmSans.variable} ${notoNaskh.variable}`}
+      className={`${manrope.variable} ${ibmPlexSans.variable} ${notoNastaliq.variable} ${ibmPlexArabic.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#f7fafa] text-[#0e2024] dark:bg-[#071114] dark:text-[#ebf3f5] transition-colors duration-200"
+        className="bg-[#f5f8f8] text-[#0e2024] dark:bg-[#071114] dark:text-[#ebf3f5] transition-colors duration-200"
       >
         {children}
       </body>
