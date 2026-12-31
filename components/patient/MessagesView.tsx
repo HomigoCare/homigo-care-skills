@@ -15,23 +15,32 @@ interface Props {
 
 function MediaAttachment({ mediaId, kind }: { mediaId: string; kind: 'voice' | 'image' }) {
   const [url, setUrl] = useState('');
+  const [missing, setMissing] = useState(false);
   useEffect(() => {
     let active = true;
     let obj = '';
     getMediaFile(mediaId)
       .then((rec) => {
-        if (rec && active) {
+        if (!active) return;
+        if (rec) {
           obj = URL.createObjectURL(rec.blob);
           setUrl(obj);
+        } else {
+          setMissing(true);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setMissing(true);
+      });
     return () => {
       active = false;
       if (obj) URL.revokeObjectURL(obj);
     };
   }, [mediaId]);
 
+  if (missing) {
+    return <p className="mt-1 text-[11px] text-white/70 italic">Media unavailable on this device</p>;
+  }
   if (!url) return null;
   if (kind === 'voice') {
     return <audio controls src={url} className="w-full max-w-[260px] h-9 mt-1" />;

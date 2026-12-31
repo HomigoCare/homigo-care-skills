@@ -37,8 +37,9 @@ export default function PatientPortal({ user, lang }: Props) {
   return (
     <div className="grid gap-6">
       <nav
+        role="tablist"
         aria-label="Patient portal sections"
-        className="flex items-center gap-1 p-1.5 rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] overflow-x-auto"
+        className="print:hidden flex items-center gap-1 p-1.5 rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] overflow-x-auto"
       >
         {tabs.map((item) => {
           const active = tab === item.id;

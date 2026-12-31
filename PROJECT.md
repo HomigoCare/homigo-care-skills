@@ -27,19 +27,27 @@
 - **Iconography**: Single unified SVG icon set (`HTML/js/icons.js` & `lucide-react`).
 
 ## Done
-- Tightened `HTML/js/i18n.js` copy across all screens (short, clear, zero clutter) and upgraded fonts in `HTML/index.html` & `HTML/css/tokens.css`.
-- Rewrote `.github/workflows/deploy-html.yml` with explicit `build` + `deploy` jobs, `enablement: true`, `main`/`master` branch trigger, and `HTML/index.html` check.
-- Switched deployment target from Vercel to Cloudflare Pages: deleted `/vercel.json`, added conditional static export (`CF_PAGES=1` / `NEXT_EXPORT=true` → `./out`) in `/next.config.ts`, added `"build:cf"` in `/package.json`, created `/wrangler.toml` and `/public/_headers`.
-- Updated `metadata.json` (`HOMIGO CARE`) and copied official brand/image assets to `/public/brand/` and `/public/images/`.
-- Built distinct modern root Next.js Phase 1 (`app/layout.tsx`, `app/globals.css`, `app/page.tsx`, `lib/auth-core.ts`, `lib/auth-core.test.ts`, `lib/local-store.ts`, `lib/copy.ts`, `components/AuthSheet.tsx`, `components/AccountDashboard.tsx`, `components/HomigoApp.tsx`).
-- Passed 9/9 HTML unit tests + 5/5 Next.js TS unit tests + `compile_applet` build + zero lint errors in all new/modified files (1 pre-existing error remains in untouched template file `hooks/use-mobile.ts`).
-- Verified BOTH apps in headless Chromium (desktop `1440x900` + mobile `390x844`, Light & Dark, EN & UR RTL) — all 4 fonts verified loaded, crisp Nastaliq rendering with zero descender clipping, native mobile bottom-anchored flow buttons, zero horizontal overflow, zero console errors.
+- **Phase 1 (Both Apps)**: Splash, EN/UR RTL + Light/Dark, Onboarding, Role Gate, real local Auth/OTP/Recovery, Admin first-run setup, Typography Studio (6 EN / 6 UR fonts + 3 scales), zero-fake Hub counts.
+- **Phase 2 Patient Portal — Standalone HTML (`/HTML/`)**: Intake form with IndexedDB CNIC Front/Back upload & preview, real provider search/filter/booking with live ETA update on visit-type change (`~45` home → `~15` video), status colors (`completed` green / `cancelled` red / `requested` teal), 3D Health Passport with offline QR & print styles, voice/image Chat backed by IndexedDB, bilingual offline Care Helper (Rescue 1122 urgent alert).
+- **Phase 2 Patient Portal — Root Next.js (`/` — Cloudflare Ready)**: Modular `components/patient/*` + `lib/patient-core.ts` + `lib/patient-store.ts` + `lib/qr.ts` with Intake, IndexedDB CNIC Front/Back uploads, real provider booking & live ETA, distinct booking status colors, 3D Health Passport with offline QR, Nastaliq-safe RTL alignment & `print:hidden` print layout, Chat with graceful fallback for unavailable media, bilingual offline Care Helper.
+- **Phase 2 Deep Audit & Fixes**:
+  - Next.js: fixed `CareBookingView.tsx` memoization & status colors; added `role="tablist"` & `print:hidden` in `PatientPortal.tsx`; fixed Urdu RTL Passport ID direction & Blood Group Nastaliq spacing + `print:hidden` in `PassportCard3D.tsx`; added missing-media fallback in `MessagesView.tsx`; added `@media print` header/footer hiding in `app/globals.css`.
+  - HTML: added live `#p-book-eta` recalculation on `visitType` change and distinct booking status colors in `HTML/js/patient-ui.js`; fixed 17px mobile horizontal overflow on Chat tab (`390x844`) by adding `min-width: 0` / `flex-shrink: 0` in `HTML/css/patient.css`.
+- **Automated Verification**:
+  - HTML unit tests (`core.test.mjs`, `patient.test.mjs`): **12/12 pass**.
+  - Next.js TS unit tests (`auth-core.test.ts`, `fonts.test.ts`, `patient-core.test.ts`): **17/17 pass** (Total **29/29 pass**).
+  - Next.js build (`compile_applet`): **PASS**. ESLint (`lint_applet`): **0 errors/warnings** in all Phase 1/2 files.
+  - Full E2E browser verification (Chromium): Next.js (`1440x900`) & HTML (`390x844`) both passed real Doctor + Patient signup → Intake + CNIC Front/Back upload & reload (`naturalWidth: 64`, IndexedDB count `3`) → Doctor visible in Care → live ETA (`~45` → `~15`) → Booking completed & persisted → Chat image + text persisted after reload → zero horizontal overflow across all 5 tabs (`intake`, `care`, `passport`, `chat`, `helper`) → **0 console errors**.
+- **Deployment Config**: GitHub Pages workflow (`.github/workflows/deploy-html.yml`) for `/HTML/` and Cloudflare Workers Static Assets (`wrangler.toml`, `next.config.ts` static export, `package.json` `build:cf`, `public/_headers`) for root Next.js.
 
 ## Pending
-- One-time GitHub setup by user: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write** (required for automatic Pages deployment).
-- One-time Cloudflare Pages setup by user: Connect GitHub repository in Cloudflare Dashboard (**Workers & Pages → Create → Pages → Connect to Git**, build command `npm run build:cf`, output directory `out`, `NODE_VERSION=20`).
-- User to choose next step: **HTML Phase 2** OR **Next.js Phase 2** (Patient Panel + Health Passport).
+- **Phase 3 (Next)**: Doctor & Nurse Workspaces (license/credentials, fee & payment verification, services setup, incoming patient booking requests, status updates & feedback) across both HTML and Next.js.
+- **Phase 4**: Admin Panel, Fee/Policy CMS, Screen-by-Screen Guides & Cloud/Database sync readiness.
+- **User One-Time Deployment Setup**:
+  - GitHub Pages: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write**.
+  - Cloudflare Workers Static Assets: verify build command (`npm run build:cf` recommended so `NEXT_EXPORT=true` is always set) and if the `Deploying` step fails again, share the bottom error lines from the Cloudflare build log.
 
 ## Bugs / Notes
-- `hooks/use-mobile.ts` (untouched starter template file) reports 1 `react-hooks/set-state-in-effect` ESLint error; `next.config.ts` skips ESLint during build so Cloudflare Pages builds pass cleanly.
-- Next.js emits a harmless dev warning about `metadataBase` not set for OpenGraph URLs (`http://localhost:3000` fallback); can be set once the final Cloudflare Pages domain is known.
+- `hooks/use-mobile.ts` (untouched starter template file) reports 1 pre-existing `react-hooks/set-state-in-effect` ESLint error; `next.config.ts` skips ESLint during production builds.
+- Next.js emits a harmless dev warning about `metadataBase` not set for OpenGraph URLs (`http://localhost:3000` fallback); can be set once the final Cloudflare domain is live.
+- Live hardware tests (real microphone recording for Voice Notes & real camera capture for CNIC) require testing on a physical phone/browser over HTTPS.

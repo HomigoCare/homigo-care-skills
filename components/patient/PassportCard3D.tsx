@@ -57,7 +57,7 @@ export default function PassportCard3D({ user, intake, lang }: Props) {
   return (
     <div className="grid lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-7 flex flex-col gap-5">
-        <div>
+        <div className="print:hidden">
           <h2 className={lang === 'ur' ? 'text-xl sm:text-2xl font-bold leading-[1.9]' : 'text-2xl font-bold tracking-tight'}>
             {pt.passportTitle}
           </h2>
@@ -133,9 +133,9 @@ export default function PassportCard3D({ user, intake, lang }: Props) {
                 </span>
               </div>
 
-              <div className="relative">
+              <div dir="ltr" className="relative text-left">
                 <p className="text-[10px] uppercase tracking-[0.12em] text-white/70 font-latin">{pt.passportIdLabel}</p>
-                <p dir="ltr" className="font-latin text-lg sm:text-xl font-bold tracking-[0.14em] tabular-nums mt-0.5">
+                <p className="font-latin text-lg sm:text-xl font-bold tracking-[0.14em] tabular-nums mt-0.5">
                   {intake.passportId}
                 </p>
               </div>
@@ -146,7 +146,9 @@ export default function PassportCard3D({ user, intake, lang }: Props) {
                   <p className="text-[11px] text-white/78">{user.city}</p>
                 </div>
                 <div className="text-end shrink-0">
-                  <p className="text-[10px] uppercase tracking-[0.1em] text-white/70 font-latin">{pt.bloodGroup}</p>
+                  <p className={lang === 'ur' ? 'text-[11px] text-white/80 leading-[1.6] mb-0.5' : 'text-[10px] uppercase tracking-[0.1em] text-white/70 font-latin'}>
+                    {pt.bloodGroup}
+                  </p>
                   <p dir="ltr" className="font-latin text-xl font-extrabold text-[#ffd4c6] leading-none mt-0.5">
                     {intake.bloodGroup}
                   </p>
@@ -217,7 +219,7 @@ export default function PassportCard3D({ user, intake, lang }: Props) {
         </div>
 
         {/* Action controls */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="print:hidden flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => setFlipped((v) => !v)}

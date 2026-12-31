@@ -420,7 +420,7 @@ function renderCare(user, intake, lang, c) {
             <input class="input-plain" name="address" type="text" value="${esc(intake.address || user.city)}" placeholder="${esc(c.address)}">
             <textarea class="p-textarea" name="notes" rows="2" placeholder="${lang === 'ur' ? 'علامات / نوٹس' : 'Symptoms / notes'}"></textarea>
             <div class="row-between">
-              <span style="font-size:0.8125rem;color:var(--muted);">${esc(c.estEta)}: ~${estimateVisitEta('home', selected.city)} ${esc(c.mins)}</span>
+              <span style="font-size:0.8125rem;color:var(--muted);">${esc(c.estEta)}: <strong id="p-book-eta" class="tabular" dir="ltr">~${estimateVisitEta('home', selected.city)}</strong> ${esc(c.mins)}</span>
               <button type="submit" class="btn btn-primary" style="min-height:42px;">${esc(c.confirmBooking)}</button>
             </div>
           </form>
@@ -429,11 +429,13 @@ function renderCare(user, intake, lang, c) {
 
       <section class="card" style="display:grid;gap:0.75rem;">
         <h3>${icon('calendar', 17)} ${esc(c.myBookings)}</h3>
-        ${bookings.length === 0 ? `<p style="font-size:0.875rem;">${esc(c.noBookings)}</p>` : bookings.map((b) => `
+        ${bookings.length === 0 ? `<p style="font-size:0.875rem;">${esc(c.noBookings)}</p>` : bookings.map((b) => {
+          const statusColor = b.status === 'completed' ? 'var(--ok-text, #116244)' : b.status === 'cancelled' ? 'var(--err-text, #a51d2a)' : 'var(--accent)';
+          return `
           <div class="p-booking-card">
             <div class="row-between">
               <strong>${esc(b.providerName)}</strong>
-              <span style="font-size:0.75rem;font-weight:700;color:var(--accent);">${esc(c.status[b.status])}</span>
+              <span style="font-size:0.75rem;font-weight:700;color:${statusColor};">${esc(c.status[b.status])}</span>
             </div>
             <div class="tabular" dir="ltr" style="font-size:0.78rem;color:var(--muted);">${esc(b.date)} · ${esc(b.slot)} · ~${b.etaMinutes} ${esc(c.mins)}</div>
             ${b.notes ? `<div style="font-size:0.8125rem;color:var(--muted);">${esc(b.notes)}</div>` : ''}
@@ -444,7 +446,8 @@ function renderCare(user, intake, lang, c) {
               </div>
             ` : ''}
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       </section>
     </div>
   `;
@@ -729,7 +732,13 @@ export function bindPatientPortalEvents(user, lang, { rerender, toast }) {
     b.addEventListener('click', () => { pState.selectedProviderId = b.dataset.bookProvider; rerender(); });
   });
   document.getElementById('p-book-close')?.addEventListener('click', () => { pState.selectedProviderId = null; rerender(); });
-  document.getElementById('p-book-form')?.addEventListener('submit', (e) => {
+  const bookFormEl = document.getElementById('p-book-form');
+  bookFormEl?.querySelector('select[name="visitType"]')?.addEventListener('change', (ev) => {
+    const prov = getUsers().find((u) => u.id === pState.selectedProviderId);
+    const etaEl = document.getElementById('p-book-eta');
+    if (prov && etaEl) etaEl.textContent = `~${estimateVisitEta(String(ev.target.value || 'home'), prov.city)}`;
+  });
+  bookFormEl?.addEventListener('submit', (e) => {
     e.preventDefault();
     const prov = getUsers().find((u) => u.id === pState.selectedProviderId);
     if (!prov) return;

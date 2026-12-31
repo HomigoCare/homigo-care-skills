@@ -47,10 +47,9 @@ export default function CareBookingView({ user, intake, lang }: Props) {
   const [bookings, setBookings] = useState<CareBooking[]>(() => getPatientBookings(user.id));
   const [flash, setFlash] = useState('');
 
-  const allUsers = getUsers();
   const providers = useMemo(
-    () => filterProviders(allUsers, { query, city, role }),
-    [allUsers, query, city, role],
+    () => filterProviders(getUsers(), { query, city, role }),
+    [query, city, role],
   );
 
   function startVoiceSearch() {
@@ -300,7 +299,15 @@ export default function CareBookingView({ user, intake, lang }: Props) {
                       {b.date} · {b.slot} · ~{b.etaMinutes} {pt.mins}
                     </p>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#0b5764] dark:text-[#5ad2e3] whitespace-nowrap">
+                  <span
+                    className={`text-[11px] font-semibold whitespace-nowrap ${
+                      b.status === 'completed'
+                        ? 'text-[#116244] dark:text-[#6cd6ab]'
+                        : b.status === 'cancelled'
+                          ? 'text-[#a51d2a] dark:text-[#ff8e99]'
+                          : 'text-[#0b5764] dark:text-[#5ad2e3]'
+                    }`}
+                  >
                     {pt.statusMap[b.status]}
                   </span>
                 </div>
