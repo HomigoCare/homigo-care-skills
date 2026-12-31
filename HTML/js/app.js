@@ -41,6 +41,7 @@ import {
   resolveFontEn,
   resolveFontUr,
 } from './fonts.js';
+import { bindPatientPortalEvents, renderPatientPortalHtml } from './patient-ui.js';
 
 const SLIDE_IMAGES = [
   './assets/images/onboarding-home-care.jpg',
@@ -726,6 +727,8 @@ function renderHomeScreen() {
           </div>
         </section>
 
+        ${user.role === 'patient' ? renderPatientPortalHtml(user, state.lang) : ''}
+
         ${user.role === 'admin' ? `
           <section class="card" aria-label="${t(state.lang, 'localMetricsTitle')}">
             <div class="row-between">
@@ -761,7 +764,7 @@ function renderHomeScreen() {
           </section>
         ` : ''}
 
-        <div class="dash-grid">
+        ${user.role !== 'patient' ? `<div class="dash-grid">
           <section class="card">
             <h2>${t(state.lang, 'phaseRoadmapTitle')}</h2>
             <ul class="roadmap-list">
@@ -836,7 +839,7 @@ function renderHomeScreen() {
               </div>
             </section>
           </div>
-        </div>
+        </div>` : ''}
       </div>
     </main>
   `;
@@ -1436,6 +1439,13 @@ function bindEvents() {
     showToast(t(state.lang, 'codeRegenerated'));
     render();
   });
+
+  if (state.screen === 'home') {
+    const activeUser = findUserById(state.activeUserId);
+    if (activeUser?.role === 'patient') {
+      bindPatientPortalEvents(activeUser, state.lang, { rerender: render, toast: showToast });
+    }
+  }
 }
 
 function render() {

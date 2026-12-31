@@ -1,20 +1,20 @@
 # PROJECT.md — HOMIGO CARE
 
 ## Status
-- **HTML Phase 1 (`/HTML/`) COMPLETE & VERIFIED** — live Font & Size Studio (5 EN pairings, 6 UR fonts, 3 text scales, `localStorage` persisted), concise EN/UR copy, native mobile bottom-anchored CTAs, fixed GitHub Pages workflow (`.github/workflows/deploy-html.yml`).
-- **Root Next.js Phase 1 (`/` — Cloudflare Pages Ready) COMPLETE & VERIFIED** — distinct architectural layout, live Font & Size Studio drawer (`components/FontPanel.tsx` + `lib/fonts.ts`), split hero with live `0`-based console preview, bento grid, animated `AuthSheet`, `AccountDashboard`, Light/Dark & EN/UR RTL.
+- **HTML Phase 1 & Phase 2 (`/HTML/`) COMPLETE** — Phase 1 shell/auth/Font Studio + Phase 2 Patient Portal (`HTML/js/patient-ui.js`, `patient-core.js`, `qr.js`, `css/patient.css`): Intake, IndexedDB CNIC uploads, real provider search/voice/booking/ETA, 3D Health Passport + offline QR, voice/image chat, bilingual offline helper, mobile bottom tab bar.
+- **Root Next.js Phase 1 & Phase 2 (`/` — Cloudflare Ready) COMPLETE** — Phase 1 shell/auth/Font Studio + Phase 2 modular Patient Portal (`components/patient/*`, `lib/patient-core.ts`, `lib/patient-store.ts`, `lib/qr.ts`): Intake, IndexedDB CNIC uploads, real provider search/voice/booking/ETA, 3D Health Passport + offline QR, voice/image chat, bilingual offline helper.
 - Removed `/vercel.json`. Configured Cloudflare Workers Static Assets (`WORKERS_CI=1` / `CF_PAGES=1` / `npm run build:cf` → `./out`, `/wrangler.toml` `[assets]`, `/public/_headers`) and updated root `/README.md` with Cloudflare + GitHub Pages checklists.
 
 ## Plan (Dual Deliverable)
 ### A. Standalone HTML/CSS/JS (`/HTML/` → GitHub Pages)
 - Phase 1: DONE (Splash, Language/Theme, Onboarding, Role Gate, Real Local Auth/Demo OTP/Recovery, Admin Setup, Zero-fake Hub, concise copy & upgraded fonts).
-- Phase 2: Patient Panel (intake, CNIC upload via IndexedDB, search/voice/filter, booking & ETA, voice/media chat, 3D Health Passport + QR, local AI helper).
+- Phase 2: DONE (Patient Panel: intake, CNIC upload via IndexedDB, search/voice/filter, booking & ETA, voice/media chat, 3D Health Passport + offline QR, local care helper).
 - Phase 3: Doctor & Nurse Panels (licenses, fee/payment verification, services, requests, feedback).
 - Phase 4: Admin Panel, Policies & Screen-by-Screen Guides + zip export.
 
-### B. Modern Next.js 15 / React 19 / TypeScript / Tailwind v4 / Motion (`/` → Cloudflare Pages)
+### B. Modern Next.js 15 / React 19 / TypeScript / Tailwind v4 / Motion (`/` → Cloudflare)
 - Phase 1: DONE (Distinct modern web shell, interactive live workspace preview, bento grid, animated Auth Drawer, local real auth/OTP/recovery, Admin first-run setup, zero-fake counts, EN/UR RTL, Light/Dark).
-- Phase 2: Patient Panel, 3D Health Passport & Local AI Q&A.
+- Phase 2: DONE (Patient Panel, IndexedDB CNIC/media, real provider booking & ETA, 3D Health Passport + offline QR, voice/image chat & bilingual offline care helper).
 - Phase 3: Doctor & Nurse Workspaces + Payment Verification.
 - Phase 4: Admin Console, Fee/Policy CMS, Screen-by-Screen Guides & Backend/Cloud Sync readiness.
 

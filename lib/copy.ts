@@ -44,8 +44,8 @@ export const COPY = {
     roadmapTitle: 'Next.js roadmap',
     roadmap: [
       { title: 'Phase 1 · Modern Web Shell & Auth', note: 'Ready', done: true },
-      { title: 'Phase 2 · Patient Panel & Passport', note: 'Next', done: false },
-      { title: 'Phase 3 · Doctor & Nurse Workspaces', note: 'Planned', done: false },
+      { title: 'Phase 2 · Patient Panel & Passport', note: 'Ready', done: true },
+      { title: 'Phase 3 · Doctor & Nurse Workspaces', note: 'Next', done: false },
       { title: 'Phase 4 · Admin, AI Training & Backend Sync', note: 'Planned', done: false },
     ],
     guideTitle: 'Quick guide',
@@ -58,7 +58,7 @@ export const COPY = {
     policyItems: [
       { title: 'PIN hashing', body: 'Stored with per-user salted SHA-256 via Web Crypto.' },
       { title: 'Privacy', body: 'Do not store real bank CVVs in browser test mode.' },
-      { title: 'Vercel ready', body: 'Root Next.js app deploys automatically on Git push.' },
+      { title: 'Cloudflare ready', body: 'Root Next.js app exports cleanly to Cloudflare Workers/Pages.' },
     ],
     signIn: 'Sign in',
     createAccount: 'Create account',
@@ -157,8 +157,8 @@ export const COPY = {
     roadmapTitle: 'Next.js روڈ میپ',
     roadmap: [
       { title: 'فیز 1 · جدید ویب شیل اور لاگ اِن', note: 'تیار', done: true },
-      { title: 'فیز 2 · پیشنٹ پینل اور پاسپورٹ', note: 'اگلا', done: false },
-      { title: 'فیز 3 · ڈاکٹر اور نرس ورک اسپیس', note: 'منصوبہ', done: false },
+      { title: 'فیز 2 · پیشنٹ پینل اور پاسپورٹ', note: 'تیار', done: true },
+      { title: 'فیز 3 · ڈاکٹر اور نرس ورک اسپیس', note: 'اگلا', done: false },
       { title: 'فیز 4 · ایڈمن، AI اور بیک اینڈ سنک', note: 'منصوبہ', done: false },
     ],
     guideTitle: 'فوری گائیڈ',
@@ -171,7 +171,7 @@ export const COPY = {
     policyItems: [
       { title: 'PIN ہیشنگ', body: 'Web Crypto سالٹ شدہ SHA-256 کے ساتھ محفوظ۔' },
       { title: 'پرائیویسی', body: 'ٹیسٹ موڈ میں اصلی بینک CVV درج نہ کریں۔' },
-      { title: 'ورسل ریڈی', body: 'روٹ Next.js ایپ push پر آٹو ڈیپلائے ہوتی ہے۔' },
+      { title: 'کلاؤڈ فلیئر ریڈی', body: 'روٹ Next.js ایپ Cloudflare Workers/Pages کے لیے تیار ہے۔' },
     ],
     signIn: 'سائن اِن',
     createAccount: 'اکاؤنٹ بنائیں',

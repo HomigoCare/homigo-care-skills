@@ -179,9 +179,9 @@ export const DICT = {
     phaseItems: {
       patient: [
         { label: 'Auth, demo OTP & recovery', status: 'Ready', done: true },
-        { label: 'Intake form, CNIC & doctor search', status: 'Phase 2', done: false },
-        { label: 'Booking, voice chat & local AI', status: 'Phase 2', done: false },
-        { label: 'Health Passport card & QR', status: 'Phase 2', done: false },
+        { label: 'Intake form, CNIC & doctor search', status: 'Ready', done: true },
+        { label: 'Booking, voice chat & local AI', status: 'Ready', done: true },
+        { label: 'Health Passport card & QR', status: 'Ready', done: true },
       ],
       doctor: [
         { label: 'Portal auth & recovery', status: 'Ready', done: true },
@@ -402,9 +402,9 @@ export const DICT = {
     phaseItems: {
       patient: [
         { label: 'لاگ اِن، OTP اور ریکوری', status: 'تیار', done: true },
-        { label: 'فارم، CNIC اور تلاش', status: 'فیز 2', done: false },
-        { label: 'بکنگ، وائس چیٹ اور AI', status: 'فیز 2', done: false },
-        { label: 'ہیلتھ پاسپورٹ اور QR', status: 'فیز 2', done: false },
+        { label: 'فارم، CNIC اور تلاش', status: 'تیار', done: true },
+        { label: 'بکنگ، وائس چیٹ اور AI', status: 'تیار', done: true },
+        { label: 'ہیلتھ پاسپورٹ اور QR', status: 'تیار', done: true },
       ],
       doctor: [
         { label: 'پورٹل لاگ اِن و ریکوری', status: 'تیار', done: true },

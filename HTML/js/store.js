@@ -1,11 +1,17 @@
 // Offline-first persistence layer for HOMIGO CARE
 // Structured state -> localStorage; binary files (CNIC/degrees/voice) -> IndexedDB (ready for Phase 2-4).
 
+import { createDefaultIntake } from './patient-core.js';
+
 const STORAGE_KEYS = {
   users: 'homigo_care_users_v1',
   session: 'homigo_care_session_v1',
   prefs: 'homigo_care_prefs_v1',
   audit: 'homigo_care_audit_v1',
+  intakes: 'homigo_care_intakes_v1',
+  bookings: 'homigo_care_bookings_v1',
+  messages: 'homigo_care_messages_v1',
+  assistant: 'homigo_care_assistant_v1',
 };
 
 const DB_NAME = 'homigo_care_files_v1';
@@ -142,6 +148,106 @@ export function openFileDb() {
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
+}
+
+export function getPatientIntake(user) {
+  const all = readJson(STORAGE_KEYS.intakes, {});
+  return all[user.id] ? { ...createDefaultIntake(user), ...all[user.id] } : createDefaultIntake(user);
+}
+
+export function savePatientIntake(intake) {
+  const all = readJson(STORAGE_KEYS.intakes, {});
+  const next = { ...intake, updatedAt: new Date().toISOString() };
+  all[intake.userId] = next;
+  writeJson(STORAGE_KEYS.intakes, all);
+  return next;
+}
+
+export function getAllBookings() {
+  const list = readJson(STORAGE_KEYS.bookings, []);
+  return Array.isArray(list) ? list : [];
+}
+
+export function getPatientBookings(patientId) {
+  return getAllBookings()
+    .filter((b) => b.patientId === patientId)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
+export function addBooking(booking) {
+  const list = getAllBookings();
+  list.unshift(booking);
+  writeJson(STORAGE_KEYS.bookings, list);
+  return booking;
+}
+
+export function updateBookingStatus(id, status) {
+  const list = getAllBookings();
+  const idx = list.findIndex((b) => b.id === id);
+  if (idx === -1) return null;
+  list[idx] = { ...list[idx], status };
+  writeJson(STORAGE_KEYS.bookings, list);
+  return list[idx];
+}
+
+export function getThreadMessages(threadId) {
+  const list = readJson(STORAGE_KEYS.messages, []);
+  return Array.isArray(list) ? list.filter((m) => m.threadId === threadId) : [];
+}
+
+export function addMessage(msg) {
+  const list = readJson(STORAGE_KEYS.messages, []);
+  const arr = Array.isArray(list) ? list : [];
+  arr.push(msg);
+  writeJson(STORAGE_KEYS.messages, arr);
+  return msg;
+}
+
+export function getAssistantHistory(userId) {
+  const all = readJson(STORAGE_KEYS.assistant, {});
+  return Array.isArray(all[userId]) ? all[userId] : [];
+}
+
+export function saveAssistantHistory(userId, entries) {
+  const all = readJson(STORAGE_KEYS.assistant, {});
+  all[userId] = entries.slice(-40);
+  writeJson(STORAGE_KEYS.assistant, all);
+}
+
+export async function saveMediaFile(record) {
+  const db = await openFileDb();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
+}
+
+export async function getMediaFile(id) {
+  if (!id) return null;
+  const db = await openFileDb();
+  const res = await new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readonly');
+    const req = tx.objectStore(FILE_STORE).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+  db.close();
+  return res;
+}
+
+export async function deleteMediaFile(id) {
+  if (!id) return;
+  const db = await openFileDb();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(FILE_STORE, 'readwrite');
+    tx.objectStore(FILE_STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
 }
 
 export function resetAllLocalData() {
