@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { LogOut, Copy, RefreshCw, Check, SlidersHorizontal, Clock, CheckCircle2 } from 'lucide-react';
+import { LogOut, Copy, RefreshCw, Check, SlidersHorizontal } from 'lucide-react';
 import {
-  computeCounts,
   generateRecoveryCode,
   maskEmail,
   maskPhone,
@@ -12,10 +11,11 @@ import {
   validateEmail,
   type LocalUser,
 } from '@/lib/auth-core';
-import { getUsers, updateUser } from '@/lib/local-store';
+import { updateUser } from '@/lib/local-store';
 import { COPY, type Lang } from '@/lib/copy';
 import PatientPortal from './patient/PatientPortal';
 import ProviderPortal from './provider/ProviderPortal';
+import AdminPortal from './admin/AdminPortal';
 
 interface Props {
   user: LocalUser;
@@ -26,7 +26,6 @@ interface Props {
 
 export default function AccountDashboard({ user, lang, onUpdate, onSignOut }: Props) {
   const t = COPY[lang];
-  const counts = computeCounts(getUsers());
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
@@ -148,23 +147,8 @@ export default function AccountDashboard({ user, lang, onUpdate, onSignOut }: Pr
       )}
 
       {user.role === 'admin' && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {[
-            [t.previewTotal, counts.total],
-            [t.previewPatients, counts.patients],
-            [t.previewDoctors, counts.doctors],
-            [t.previewNurses, counts.nurses],
-            [t.roleLabel.admin, counts.admins],
-            [t.previewPending, counts.pending],
-          ].map(([label, val]) => (
-            <div
-              key={String(label)}
-              className="rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] p-4"
-            >
-              <p className="font-latin text-2xl font-bold tabular-nums text-[#0e2024] dark:text-white leading-tight">{val}</p>
-              <p className="text-xs text-[#4b6065] dark:text-[#9eb3b8] mt-1">{label}</p>
-            </div>
-          ))}
+        <div className="grid gap-6">
+          <AdminPortal user={user} lang={lang} />
         </div>
       )}
 
@@ -204,28 +188,7 @@ export default function AccountDashboard({ user, lang, onUpdate, onSignOut }: Pr
 
       {user.role === 'admin' && (
       <div className="grid lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] p-6">
-          <h2 className="text-lg font-bold">{t.roadmapTitle}</h2>
-          <ul className="mt-4 divide-y divide-[#e4ecef] dark:divide-[#1a2f35]">
-            {t.roadmap.map((item) => (
-              <li key={item.title} className="py-3.5 flex items-center justify-between gap-4">
-                <span className="flex items-center gap-2.5 text-sm font-medium">
-                  {item.done ? (
-                    <CheckCircle2 className="w-4 h-4 text-[#116244] dark:text-[#6cd6ab] shrink-0" />
-                  ) : (
-                    <Clock className="w-4 h-4 text-[#5c7278] dark:text-[#88a0a6] shrink-0" />
-                  )}
-                  <span>{item.title}</span>
-                </span>
-                <span className="text-xs font-medium text-[#4b6065] dark:text-[#9eb3b8] whitespace-nowrap">
-                  {item.note}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="lg:col-span-5 grid gap-5">
+        <div className="lg:col-span-12 grid gap-5">
           {editing ? (
             <form
               onSubmit={handleSave}

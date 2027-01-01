@@ -11,7 +11,6 @@ import {
   normalizeRecoveryCode,
   createSalt,
   hashSecret,
-  computeDashboardCounts,
 } from './core.js';
 import { icon } from './icons.js';
 import { t, roleLabel } from './i18n.js';
@@ -43,6 +42,7 @@ import {
 } from './fonts.js';
 import { bindPatientPortalEvents, renderPatientPortalHtml } from './patient-ui.js';
 import { bindProviderPortalEvents, renderProviderPortalHtml } from './provider-ui.js';
+import { bindAdminPortalEvents, renderAdminPortalHtml } from './admin-ui.js';
 
 const SLIDE_IMAGES = [
   './assets/images/onboarding-home-care.jpg',
@@ -702,10 +702,8 @@ function renderHomeScreen() {
     state.screen = 'role';
     return renderRoleGate();
   }
-  const counts = computeDashboardCounts(getUsers());
   const storage = getStorageReadyState();
   const statusText = user.status === 'pending' ? t(state.lang, 'statusPending') : t(state.lang, 'statusActive');
-  const roadmap = t(state.lang, 'phaseItems')[user.role] || [];
 
   return `
     <main class="stage">
@@ -731,57 +729,9 @@ function renderHomeScreen() {
         ${user.role === 'patient' ? renderPatientPortalHtml(user, state.lang) : ''}
         ${user.role === 'doctor' || user.role === 'nurse' ? renderProviderPortalHtml(user, state.lang) : ''}
 
-        ${user.role === 'admin' ? `
-          <section class="card" aria-label="${t(state.lang, 'localMetricsTitle')}">
-            <div class="row-between">
-              <h2>${t(state.lang, 'localMetricsTitle')}</h2>
-              <span style="font-size:0.8125rem;color:var(--muted);">${t(state.lang, 'offlineNotice')}</span>
-            </div>
-            <div class="stats-row">
-              <div class="stat-cell">
-                <div class="stat-value">${counts.total}</div>
-                <div class="stat-label">${t(state.lang, 'metricTotal')}</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-value">${counts.patients}</div>
-                <div class="stat-label">${t(state.lang, 'metricPatients')}</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-value">${counts.doctors}</div>
-                <div class="stat-label">${t(state.lang, 'metricDoctors')}</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-value">${counts.nurses}</div>
-                <div class="stat-label">${t(state.lang, 'metricNurses')}</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-value">${counts.admins}</div>
-                <div class="stat-label">${t(state.lang, 'metricAdmins')}</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-value">${counts.pendingApprovals}</div>
-                <div class="stat-label">${t(state.lang, 'metricPending')}</div>
-              </div>
-            </div>
-          </section>
-        ` : ''}
+        ${user.role === 'admin' ? renderAdminPortalHtml(user, state.lang) : ''}
 
         ${user.role === 'admin' ? `<div class="dash-grid">
-          <section class="card">
-            <h2>${t(state.lang, 'phaseRoadmapTitle')}</h2>
-            <ul class="roadmap-list">
-              ${roadmap.map((item) => `
-                <li class="roadmap-item">
-                  <span class="roadmap-main">
-                    ${icon(item.done ? 'check-circle' : 'clock', 19, item.done ? 'check-draw' : '')}
-                    <span>${escapeHtml(item.label)}</span>
-                  </span>
-                  <span class="roadmap-status ${item.done ? 'done' : ''}">${escapeHtml(item.status)}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </section>
-
           <div style="display:grid;gap:1.25rem;align-content:start;">
             <section class="card">
               <h2>${t(state.lang, 'accountSummary')}</h2>
@@ -1448,6 +1398,8 @@ function bindEvents() {
       bindPatientPortalEvents(activeUser, state.lang, { rerender: render, toast: showToast });
     } else if (activeUser?.role === 'doctor' || activeUser?.role === 'nurse') {
       bindProviderPortalEvents(activeUser, state.lang, { rerender: render, toast: showToast });
+    } else if (activeUser?.role === 'admin') {
+      bindAdminPortalEvents(activeUser, state.lang, { rerender: render, toast: showToast });
     }
   }
 }

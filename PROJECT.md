@@ -1,8 +1,8 @@
 # PROJECT.md — HOMIGO CARE
 
 ## Status
-- **HTML Phase 1, 2 & 3 (`/HTML/`) COMPLETE** — Phase 1 shell/auth/Font Studio + Phase 2 Patient Portal + Phase 3 Doctor & Nurse Workspaces (`HTML/js/provider-core.js`, `provider-ui.js`, extended `store.js`, `patient-ui.js` live specialty/fee/availability display).
-- **Root Next.js Phase 1, 2 & 3 (`/` — Cloudflare Ready) COMPLETE** — Phase 1 shell/auth/Font Studio + Phase 2 Patient Portal + Phase 3 modular Doctor & Nurse Workspaces (`components/provider/*`, `lib/provider-core.ts`, `lib/provider-store.ts`, `lib/provider-copy.ts`, `CareBookingView.tsx` live specialty/fee/availability display).
+- **HTML Phase 1, 2, 3 & 4 (`/HTML/`) COMPLETE** — Phase 1 shell/auth/Font Studio + Phase 2 Patient Portal + Phase 3 Doctor & Nurse Workspaces + Phase 4 Admin Console, Policies & Guides (`HTML/js/admin-core.js`, `admin-ui.js`, extended `store.js`, `app.js`, live Admin fee sync in `provider-ui.js`).
+- **Root Next.js Phase 1, 2, 3 & 4 (`/` — Cloudflare Ready) COMPLETE** — Phase 1 shell/auth/Font Studio + Phase 2 Patient Portal + Phase 3 modular Doctor & Nurse Workspaces + Phase 4 Admin Console (`lib/admin-core.ts`, `lib/admin-store.ts`, `lib/admin-copy.ts`, `components/admin/AdminPortal.tsx`, mounted in `AccountDashboard.tsx`, live Admin fee sync in `PaymentsView.tsx`).
 - Removed `/vercel.json`. Configured Cloudflare Workers Static Assets (`WORKERS_CI=1` / `CF_PAGES=1` / `npm run build:cf` → `./out`, `/wrangler.toml` `[assets]`, `/public/_headers`) and updated root `/README.md` with Cloudflare + GitHub Pages checklists.
 
 ## Plan (Dual Deliverable)
@@ -10,13 +10,13 @@
 - Phase 1: DONE (Splash, Language/Theme, Onboarding, Role Gate, Real Local Auth/Demo OTP/Recovery, Admin Setup, Zero-fake Hub, concise copy & upgraded fonts).
 - Phase 2: DONE (Patient Panel: intake, CNIC upload via IndexedDB, search/voice/filter, booking & ETA, voice/media chat, 3D Health Passport + offline QR, local care helper).
 - Phase 3: DONE (Doctor & Nurse Panels: PMDC/PNC credentials, IndexedDB license copy, visit modes/PKR fees/schedule, JazzCash/EasyPaisa/Bank payment proof + receipt screenshot, real incoming requests, confirm/complete/cancel, patient replies & visit notes).
-- Phase 4: Admin Panel, Policies & Screen-by-Screen Guides + zip export.
+- Phase 4: DONE (Admin Console: provider approval queue w/ IndexedDB license preview, payment proof verification, live fee/trial rules synced to Provider Fee tab, bilingual EN/UR Policy CMS w/ defaults reset, role quick guides, live audit log & secret-free JSON backup export).
 
 ### B. Modern Next.js 15 / React 19 / TypeScript / Tailwind v4 / Motion (`/` → Cloudflare)
 - Phase 1: DONE (Distinct modern web shell, interactive live workspace preview, bento grid, animated Auth Drawer, local real auth/OTP/recovery, Admin first-run setup, zero-fake counts, EN/UR RTL, Light/Dark).
 - Phase 2: DONE (Patient Panel, IndexedDB CNIC/media, real provider booking & ETA, 3D Health Passport + offline QR, voice/image chat & bilingual offline care helper).
 - Phase 3: DONE (Doctor & Nurse Workspaces: PMDC/PNC credentials, IndexedDB license copy, services/fees/schedule, payment proof verification flow, live incoming requests, patient chat reply & visit notes).
-- Phase 4: Admin Console, Fee/Policy CMS, Screen-by-Screen Guides & Backend/Cloud Sync readiness.
+- Phase 4: DONE (Admin Console: Approvals, Payments & Fees CMS synced live to Provider `Fee & Verify`, bilingual EN/UR Policies CMS, Guides & Audit Log, secret-free JSON backup export).
 
 ## Design Tokens (Active)
 - **Brand**: `HOMIGO CARE` — *"Because Care Begins at Home"*
@@ -39,15 +39,23 @@
   - **Fee & Payment Verification**: Offline test workflow (clearly labeled no live charge) with `JazzCash`, `EasyPaisa`, and `Bank Transfer` support, sender/account & `TID` validation, IndexedDB receipt upload, and `Pending review` proof history.
   - **Requests & Visit Notes**: Live incoming patient bookings filtered by status, real `Total / New / Active / Done` counters, `Confirm / Complete / Cancel` actions synced with Patient portal, direct reply into patient chat thread, and clinical visit notes with follow-up days.
   - **HTML UX Fix Caught by E2E**: Added draft form-state capture in `HTML/js/provider-ui.js` so typed credentials, fees, and payment `TID` inputs are never wiped when uploading a file or toggling a chip/method.
+- **Phase 4 Admin Console, Policies & Guides (Both Apps)**:
+  - **Approvals Queue**: Live counts (`Users / Patients / Doctors / Nurses / Pending / Bookings`), PMDC/PNC license review with IndexedDB image previews (`ProviderDocThumb` / `hydrateAdminMedia`), real `Approve` / `Reject` actions updating provider status + audit log.
+  - **Payments & Fees CMS**: Review `JazzCash`, `EasyPaisa`, and `Bank Transfer` proofs with IndexedDB receipt previews, `Verify` / `Reject` actions, and editable fee/trial/commission rules synced live to the Doctor/Nurse `Fee` tab (`PKR 3,500` verified live in both apps).
+  - **Bilingual Policy CMS**: Editable EN/UR `terms`, `privacy`, `verification`, and `emergency` policies with per-policy `Save` and `Reset defaults`.
+  - **Guides, Audit Log & Safe JSON Export**: Role-by-role quick guides (`Patient`, `Doctor`, `Nurse`, `Admin`), live timestamped audit log, and sanitized JSON backup download that masks phone/email and strips `pinHash`, `salt`, and `recoveryCode`.
+  - **HTML Fixes Caught During Phase 4 Verification**: Removed duplicate `getAuditLog()` declaration in `HTML/js/store.js`, removed unused `computeDashboardCounts` import in `HTML/js/app.js`, and added `action || type` / `createdAt || at` fallback in `HTML/js/admin-ui.js` so legacy auth events render cleanly alongside Admin audit entries.
 - **Automated Verification**:
-  - HTML unit tests (`core.test.mjs`, `patient.test.mjs`, `provider.test.mjs`): **14/14 pass**.
-  - Next.js TS unit tests (`auth-core.test.ts`, `fonts.test.ts`, `patient-core.test.ts`, `provider-core.test.ts`): **23/23 pass** (Total **37/37 pass**).
-  - Next.js build (`compile_applet`): **PASS**. ESLint (`lint_applet`): **0 errors/warnings** in all Phase 1–3 files.
-  - Full E2E browser verification (Chromium): HTML (`390x844`) & Next.js (`1440x900`) passed Doctor signup → `4/4` readiness → IndexedDB license & receipt thumbnails (`naturalWidth: 64`) → Payment proof (`paymentsCount: 1`) → Patient booking → Doctor `Confirm` + reply (`messagesCount: 1`, `bookingStatus: "confirmed"`) → **0 horizontal overflow** across all tabs → **0 console errors**. HTML additionally verified live `Family Medicine` & `PKR 2,500` on Patient Care cards and saved visit note (`notesCount: 1`).
+  - HTML unit tests (`core.test.mjs`, `patient.test.mjs`, `provider.test.mjs`, `admin.test.mjs`): **16/16 pass**.
+  - Next.js TS unit tests (`auth-core.test.ts`, `fonts.test.ts`, `patient-core.test.ts`, `provider-core.test.ts`, `admin-core.test.ts`): **26/26 pass** (Total **42/42 pass**).
+  - Next.js build (`compile_applet`): **PASS**. ESLint (`lint_applet`): **0 errors/warnings** in all Phase 1–4 files (only pre-existing untouched `hooks/use-mobile.ts:14`).
+  - Phase 4 E2E browser verification (Chromium):
+    - HTML (`390x844`): Doctor signup + license/receipt upload → Admin first-run setup → `licNw: [64]`, `rcptNw: [64]`, `Approve`, `Verify`, fee update to `3500`, policy edit, audit log (`hasAuditActions: true`), safe JSON download (`homigo-care-backup-2027-01-01.json`, verified zero `pinHash`/`salt`/`recoveryCode` + masked phone/email) → Doctor tab showed live `PKR 3,500` → **0 horizontal overflow** across all 4 tabs → **0 console errors**.
+    - Next.js (`1440x900`): Doctor signup + license/receipt upload → Admin first-run setup → `licNw: [64]`, `rcptNw: [64]`, `Approve`, `Verify`, fee update to `3500`, policy edit (`Updated Terms EN in Next.js Phase 4.`), safe JSON download (`auditCount: 4`, zero `pinHash`/`salt`/`recoveryCode` + masked phone/email) → Doctor `Fee & Verify` tab showed live `PKR 3,500` → **0 horizontal overflow** across all 4 tabs → **0 console errors**.
 - **Deployment Config**: GitHub Pages workflow (`.github/workflows/deploy-html.yml`) for `/HTML/` and Cloudflare Workers Static Assets (`wrangler.toml`, `next.config.ts` static export, `package.json` `build:cf`, `public/_headers`) for root Next.js.
 
 ## Pending
-- **Phase 4 (Next)**: Admin Console (approve/reject pending Doctors, Nurses & Payment proofs), Fee/Policy CMS, Screen-by-Screen Guides & Cloud/Database sync readiness.
+- **Optional Next Phase (Live Backend / Cloud Sync)**: Move offline `localStorage` + IndexedDB state to real server/database storage, real SMS/email OTP, live payment gateway verification, and multi-device sync when ready.
 - **User One-Time Deployment Setup**:
   - GitHub Pages: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write**.
   - Cloudflare Workers Static Assets: verify build command (`npm run build:cf` recommended so `NEXT_EXPORT=true` is always set) and if the `Deploying` step fails again, share the bottom error lines from the Cloudflare build log.

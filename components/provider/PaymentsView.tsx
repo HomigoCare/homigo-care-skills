@@ -14,6 +14,7 @@ import {
   type ProviderProfile,
 } from '@/lib/provider-core';
 import { addPaymentSubmission, saveProviderProfile } from '@/lib/provider-store';
+import { getFeeConfig } from '@/lib/admin-store';
 import { PROVIDER_COPY } from '@/lib/provider-copy';
 import type { Lang } from '@/lib/copy';
 import ProviderDocThumb from './ProviderDocThumb';
@@ -42,7 +43,11 @@ export default function PaymentsView({
   onProfileChange,
 }: Props) {
   const ct = PROVIDER_COPY[lang];
-  const amountPkr = ONBOARDING_FEE_PKR[profile.role];
+  const feeCfg = getFeeConfig();
+  const amountPkr =
+    profile.role === 'nurse'
+      ? feeCfg.nurseOnboardingPkr ?? ONBOARDING_FEE_PKR.nurse
+      : feeCfg.doctorOnboardingPkr ?? ONBOARDING_FEE_PKR.doctor;
   const [method, setMethod] = useState<PaymentMethod>('jazzcash');
   const [senderAccount, setSenderAccount] = useState('');
   const [transactionId, setTransactionId] = useState('');

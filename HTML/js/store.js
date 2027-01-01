@@ -3,6 +3,7 @@
 
 import { createDefaultIntake } from './patient-core.js';
 import { createDefaultProviderProfile } from './provider-core.js';
+import { buildSafeExportSnapshot, DEFAULT_FEE_CONFIG, DEFAULT_POLICIES } from './admin-core.js';
 
 const STORAGE_KEYS = {
   users: 'homigo_care_users_v1',
@@ -16,6 +17,8 @@ const STORAGE_KEYS = {
   providers: 'homigo_care_providers_v1',
   payments: 'homigo_care_payments_v1',
   visitNotes: 'homigo_care_visit_notes_v1',
+  feeConfig: 'homigo_care_fee_config_v1',
+  policies: 'homigo_care_policies_v1',
 };
 
 const DB_NAME = 'homigo_care_files_v1';
@@ -229,6 +232,98 @@ export function addVisitNote(entry) {
   arr.unshift(entry);
   writeJson(STORAGE_KEYS.visitNotes, arr);
   return entry;
+}
+
+export function getFeeConfig() {
+  const saved = readJson(STORAGE_KEYS.feeConfig, null);
+  return saved ? { ...DEFAULT_FEE_CONFIG, ...saved } : { ...DEFAULT_FEE_CONFIG };
+}
+
+export function saveFeeConfig(cfg) {
+  const next = { ...cfg, updatedAt: new Date().toISOString() };
+  writeJson(STORAGE_KEYS.feeConfig, next);
+  return next;
+}
+
+export function getPolicies() {
+  const saved = readJson(STORAGE_KEYS.policies, null);
+  if (!Array.isArray(saved) || saved.length === 0) return DEFAULT_POLICIES.map((p) => ({ ...p }));
+  return DEFAULT_POLICIES.map((def) => {
+    const match = saved.find((s) => s.key === def.key);
+    return match ? { ...def, ...match } : { ...def };
+  });
+}
+
+export function savePolicies(list) {
+  writeJson(STORAGE_KEYS.policies, list);
+  return list;
+}
+
+export function resetPolicies() {
+  const fresh = DEFAULT_POLICIES.map((p) => ({ ...p, updatedAt: '' }));
+  writeJson(STORAGE_KEYS.policies, fresh);
+  return fresh;
+}
+
+let _auditSeq = 0;
+export function appendAuditEntry(entry) {
+  _auditSeq += 1;
+  const full = { ...entry, id: `aud_${Date.now()}_${_auditSeq}`, createdAt: new Date().toISOString() };
+  const list = getAuditLog();
+  list.unshift(full);
+  writeJson(STORAGE_KEYS.audit, list.slice(0, 120));
+  return full;
+}
+
+export function getAllPayments() {
+  const list = readJson(STORAGE_KEYS.payments, []);
+  return Array.isArray(list)
+    ? [...list].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    : [];
+}
+
+export function reviewPaymentSubmission(paymentId, status, actor) {
+  const list = readJson(STORAGE_KEYS.payments, []);
+  if (!Array.isArray(list)) return null;
+  const idx = list.findIndex((p) => p.id === paymentId);
+  if (idx === -1) return null;
+  list[idx] = { ...list[idx], status };
+  writeJson(STORAGE_KEYS.payments, list);
+  appendAuditEntry({
+    actorId: actor.id,
+    actorName: actor.name,
+    action: status === 'verified' ? 'payment_verified' : 'payment_rejected',
+    target: `${list[idx].providerName} (${list[idx].transactionId})`,
+    detail: `PKR ${list[idx].amountPkr}`,
+  });
+  return list[idx];
+}
+
+export function reviewProviderAccount(providerUser, decision, actor) {
+  updateUser(providerUser.id, { status: decision === 'verified' ? 'active' : 'pending' });
+  const profiles = getAllProviderProfiles();
+  const existing = profiles[providerUser.id];
+  if (existing) saveProviderProfile({ ...existing, verificationStatus: decision });
+  appendAuditEntry({
+    actorId: actor.id,
+    actorName: actor.name,
+    action: decision === 'verified' ? 'provider_approved' : 'provider_rejected',
+    target: providerUser.name,
+    detail: `${providerUser.role} · ${providerUser.city}`,
+  });
+}
+
+export function exportSafeBackupJson() {
+  const snap = buildSafeExportSnapshot({
+    users: getUsers(),
+    providers: getAllProviderProfiles(),
+    payments: getAllPayments(),
+    bookings: getAllBookings(),
+    feeConfig: getFeeConfig(),
+    policies: getPolicies(),
+    audit: getAuditLog(),
+  });
+  return JSON.stringify(snap, null, 2);
 }
 
 export function addBooking(booking) {

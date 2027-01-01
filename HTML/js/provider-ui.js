@@ -20,6 +20,7 @@ import {
   addPaymentSubmission,
   addVisitNote,
   deleteMediaFile,
+  getFeeConfig,
   getMediaFile,
   getProviderBookings,
   getProviderPayments,
@@ -327,7 +328,8 @@ function renderServices(profile, c) {
 }
 
 function renderPayments(profile, payments, c) {
-  const amt = ONBOARDING_FEE_PKR[profile.role] || 2000;
+  const feeCfg = getFeeConfig();
+  const amt = (profile.role === 'nurse' ? feeCfg.nurseOnboardingPkr : feeCfg.doctorOnboardingPkr) || ONBOARDING_FEE_PKR[profile.role] || 2000;
   return `
     <div class="p-grid">
       <section class="card row-between" style="flex-wrap:wrap;gap:0.75rem;">
@@ -763,7 +765,10 @@ export function bindProviderPortalEvents(user, lang, { rerender, toast }) {
       providerId: user.id,
       providerName: user.name,
       role: profile.role,
-      amountPkr: ONBOARDING_FEE_PKR[profile.role] || 2000,
+      amountPkr: (() => {
+        const feeCfg = getFeeConfig();
+        return (profile.role === 'nurse' ? feeCfg.nurseOnboardingPkr : feeCfg.doctorOnboardingPkr) || ONBOARDING_FEE_PKR[profile.role] || 2000;
+      })(),
       method: prState.payMethod,
       senderAccount: senderAccount.trim(),
       transactionId: check.normalizedTid,
