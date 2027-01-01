@@ -2,6 +2,7 @@
 // Structured state -> localStorage; binary files (CNIC/degrees/voice) -> IndexedDB (ready for Phase 2-4).
 
 import { createDefaultIntake } from './patient-core.js';
+import { createDefaultProviderProfile } from './provider-core.js';
 
 const STORAGE_KEYS = {
   users: 'homigo_care_users_v1',
@@ -12,6 +13,9 @@ const STORAGE_KEYS = {
   bookings: 'homigo_care_bookings_v1',
   messages: 'homigo_care_messages_v1',
   assistant: 'homigo_care_assistant_v1',
+  providers: 'homigo_care_providers_v1',
+  payments: 'homigo_care_payments_v1',
+  visitNotes: 'homigo_care_visit_notes_v1',
 };
 
 const DB_NAME = 'homigo_care_files_v1';
@@ -172,6 +176,59 @@ export function getPatientBookings(patientId) {
   return getAllBookings()
     .filter((b) => b.patientId === patientId)
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
+export function getProviderBookings(providerId) {
+  return getAllBookings()
+    .filter((b) => b.providerId === providerId)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
+export function getProviderProfile(user) {
+  const all = readJson(STORAGE_KEYS.providers, {});
+  return all[user.id] ? { ...createDefaultProviderProfile(user), ...all[user.id] } : createDefaultProviderProfile(user);
+}
+
+export function getAllProviderProfiles() {
+  return readJson(STORAGE_KEYS.providers, {});
+}
+
+export function saveProviderProfile(profile) {
+  const all = readJson(STORAGE_KEYS.providers, {});
+  const next = { ...profile, updatedAt: new Date().toISOString() };
+  all[profile.userId] = next;
+  writeJson(STORAGE_KEYS.providers, all);
+  return next;
+}
+
+export function getProviderPayments(providerId) {
+  const list = readJson(STORAGE_KEYS.payments, []);
+  return Array.isArray(list)
+    ? list.filter((p) => p.providerId === providerId).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    : [];
+}
+
+export function addPaymentSubmission(entry) {
+  const list = readJson(STORAGE_KEYS.payments, []);
+  const arr = Array.isArray(list) ? list : [];
+  arr.unshift(entry);
+  writeJson(STORAGE_KEYS.payments, arr);
+  return entry;
+}
+
+export function getProviderVisitNotes(providerId) {
+  const list = readJson(STORAGE_KEYS.visitNotes, []);
+  return Array.isArray(list)
+    ? list.filter((n) => n.providerId === providerId).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    : [];
+}
+
+export function addVisitNote(entry) {
+  const list = readJson(STORAGE_KEYS.visitNotes, []);
+  const arr = Array.isArray(list) ? list : [];
+  arr.unshift(entry);
+  writeJson(STORAGE_KEYS.visitNotes, arr);
+  return entry;
 }
 
 export function addBooking(booking) {

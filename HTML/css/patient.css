@@ -409,6 +409,44 @@
   }
 }
 
+.p-doc-box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 0.875rem;
+}
+
+.p-thumb {
+  display: block;
+  max-height: 112px;
+  max-width: 100%;
+  width: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+.p-step-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.p-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.6;
+}
+
+.p-step-item.is-done {
+  opacity: 1;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 @media print {
   .topbar, .app-footer, .p-tabs, .dash-hero, .p-no-print {
     display: none !important;

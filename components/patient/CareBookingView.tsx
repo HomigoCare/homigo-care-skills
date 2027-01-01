@@ -13,6 +13,7 @@ import {
   type VisitType,
 } from '@/lib/patient-core';
 import { addBooking, getPatientBookings, updateBookingStatus } from '@/lib/patient-store';
+import { getAllProviderProfiles } from '@/lib/provider-store';
 import { PATIENT_COPY } from '@/lib/patient-copy';
 import type { Lang } from '@/lib/copy';
 
@@ -51,6 +52,7 @@ export default function CareBookingView({ user, intake, lang }: Props) {
     () => filterProviders(getUsers(), { query, city, role }),
     [query, city, role],
   );
+  const providerProfiles = useMemo(() => getAllProviderProfiles(), []);
 
   function startVoiceSearch() {
     setVoiceMsg('');
@@ -189,7 +191,11 @@ export default function CareBookingView({ user, intake, lang }: Props) {
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 gap-3.5">
-            {providers.map((p) => (
+            {providers.map((p) => {
+              const prof = providerProfiles[p.id];
+              const feeVal = prof?.fees?.home || prof?.fees?.video || prof?.fees?.clinic || '';
+              const paused = prof && !prof.acceptingBookings;
+              return (
               <div
                 key={p.id}
                 className="rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] p-4 grid gap-3"
@@ -202,19 +208,28 @@ export default function CareBookingView({ user, intake, lang }: Props) {
                     <p className="font-bold text-sm truncate">{p.name}</p>
                     <p className="text-xs text-[#4b6065] dark:text-[#9eb3b8] flex items-center gap-1 mt-0.5">
                       <MapPin className="w-3.5 h-3.5 shrink-0" />
-                      {p.city} · {p.role === 'nurse' ? pt.nurses : pt.doctors}
+                      {p.city} · {prof?.specialty || (p.role === 'nurse' ? pt.nurses : pt.doctors)}
                     </p>
+                    {(feeVal || paused) && (
+                      <p className="text-[11px] font-semibold mt-1 text-[#0b5764] dark:text-[#5ad2e3] tabular-nums">
+                        {paused
+                          ? (lang === 'ur' ? 'فی الحال بکنگ بند ہے' : 'Not accepting bookings')
+                          : <span dir="ltr" className="font-latin">PKR {Number(feeVal).toLocaleString()}</span>}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <button
                   type="button"
+                  disabled={Boolean(paused)}
                   onClick={() => setSelected(p)}
-                  className="h-10 w-full rounded-xl bg-[#0b5764] hover:bg-[#08444e] dark:bg-[#32a6b8] text-white dark:text-[#061316] text-xs font-semibold cursor-pointer"
+                  className="h-10 w-full rounded-xl bg-[#0b5764] hover:bg-[#08444e] dark:bg-[#32a6b8] text-white dark:text-[#061316] text-xs font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {pt.bookVisit}
                 </button>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
 

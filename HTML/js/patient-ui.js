@@ -22,6 +22,7 @@ import {
   addMessage,
   deleteMediaFile,
   getAssistantHistory,
+  getAllProviderProfiles,
   getMediaFile,
   getPatientBookings,
   getPatientIntake,
@@ -349,6 +350,7 @@ function renderIntake(user, intake, lang, c) {
 
 function renderCare(user, intake, lang, c) {
   const providers = filterProviders(getUsers(), { query: pState.search, city: pState.city, role: pState.role });
+  const providerProfiles = getAllProviderProfiles();
   const bookings = getPatientBookings(user.id);
   const selected = providers.find((p) => p.id === pState.selectedProviderId) || null;
   const today = new Date().toISOString().slice(0, 10);
@@ -388,15 +390,20 @@ function renderCare(user, intake, lang, c) {
           </div>
         ` : `
           <div class="p-provider-grid">
-            ${providers.map((p) => `
+            ${providers.map((p) => {
+              const prof = providerProfiles[p.id];
+              const feeVal = prof?.fees?.home || prof?.fees?.video || prof?.fees?.clinic || '';
+              const paused = Boolean(prof && !prof.acceptingBookings);
+              return `
               <div class="card" style="display:grid;gap:0.75rem;padding:1rem;">
                 <div>
                   <strong>${esc(p.name)}</strong>
-                  <div style="font-size:0.8125rem;color:var(--muted);">${esc(p.city)} · ${p.role === 'nurse' ? esc(c.nurses) : esc(c.doctors)}</div>
+                  <div style="font-size:0.8125rem;color:var(--muted);">${esc(p.city)} · ${esc(prof?.specialty || (p.role === 'nurse' ? c.nurses : c.doctors))}</div>
+                  ${paused ? `<div style="font-size:0.75rem;font-weight:600;color:var(--err-text);margin-top:2px;">${lang === 'ur' ? 'فی الحال بکنگ بند ہے' : 'Not accepting bookings'}</div>` : feeVal ? `<div class="tabular" dir="ltr" style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-top:2px;">PKR ${Number(feeVal).toLocaleString()}</div>` : ''}
                 </div>
-                <button type="button" class="btn btn-primary btn-block" data-book-provider="${esc(p.id)}" style="min-height:40px;font-size:0.85rem;">${esc(c.bookVisit)}</button>
-              </div>
-            `).join('')}
+                <button type="button" class="btn btn-primary btn-block" data-book-provider="${esc(p.id)}" ${paused ? 'disabled' : ''} style="min-height:40px;font-size:0.85rem;">${esc(c.bookVisit)}</button>
+              </div>`;
+            }).join('')}
           </div>
         `}
 

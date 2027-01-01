@@ -15,6 +15,7 @@ import {
 import { getUsers, updateUser } from '@/lib/local-store';
 import { COPY, type Lang } from '@/lib/copy';
 import PatientPortal from './patient/PatientPortal';
+import ProviderPortal from './provider/ProviderPortal';
 
 interface Props {
   user: LocalUser;
@@ -167,7 +168,41 @@ export default function AccountDashboard({ user, lang, onUpdate, onSignOut }: Pr
         </div>
       )}
 
-      {user.role !== 'patient' && (
+      {(user.role === 'doctor' || user.role === 'nurse') && (
+        <div className="grid gap-6">
+          <ProviderPortal user={user} lang={lang} />
+          <div className="rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-semibold text-[#4b6065] dark:text-[#9eb3b8]">{t.recoveryCard}:</span>
+              <code dir="ltr" className="font-latin text-sm font-bold tracking-[0.12em] text-[#0b5764] dark:text-[#5ad2e3] tabular-nums">
+                {user.recoveryCode}
+              </code>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Copy recovery code"
+                onClick={handleCopy}
+                className="h-9 px-3 rounded-lg border border-[#d4e0e2] dark:border-[#2a454d] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                {t.copied === flash ? t.copied : (lang === 'ur' ? 'کاپی' : 'Copy')}
+              </button>
+              <button
+                type="button"
+                aria-label={t.regenerate}
+                onClick={handleRegen}
+                className="h-9 px-3 rounded-lg border border-[#d4e0e2] dark:border-[#2a454d] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                {t.regenerate}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {user.role === 'admin' && (
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] p-6">
           <h2 className="text-lg font-bold">{t.roadmapTitle}</h2>

@@ -42,6 +42,7 @@ import {
   resolveFontUr,
 } from './fonts.js';
 import { bindPatientPortalEvents, renderPatientPortalHtml } from './patient-ui.js';
+import { bindProviderPortalEvents, renderProviderPortalHtml } from './provider-ui.js';
 
 const SLIDE_IMAGES = [
   './assets/images/onboarding-home-care.jpg',
@@ -728,6 +729,7 @@ function renderHomeScreen() {
         </section>
 
         ${user.role === 'patient' ? renderPatientPortalHtml(user, state.lang) : ''}
+        ${user.role === 'doctor' || user.role === 'nurse' ? renderProviderPortalHtml(user, state.lang) : ''}
 
         ${user.role === 'admin' ? `
           <section class="card" aria-label="${t(state.lang, 'localMetricsTitle')}">
@@ -764,7 +766,7 @@ function renderHomeScreen() {
           </section>
         ` : ''}
 
-        ${user.role !== 'patient' ? `<div class="dash-grid">
+        ${user.role === 'admin' ? `<div class="dash-grid">
           <section class="card">
             <h2>${t(state.lang, 'phaseRoadmapTitle')}</h2>
             <ul class="roadmap-list">
@@ -1444,6 +1446,8 @@ function bindEvents() {
     const activeUser = findUserById(state.activeUserId);
     if (activeUser?.role === 'patient') {
       bindPatientPortalEvents(activeUser, state.lang, { rerender: render, toast: showToast });
+    } else if (activeUser?.role === 'doctor' || activeUser?.role === 'nurse') {
+      bindProviderPortalEvents(activeUser, state.lang, { rerender: render, toast: showToast });
     }
   }
 }
