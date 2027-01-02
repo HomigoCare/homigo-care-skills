@@ -1,0 +1,52 @@
+name: Nightly Encrypted Database Backup
+
+on:
+  schedule:
+    # Runs nightly at 02:00 UTC (07:00 PKT)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  backup-supabase-encrypted:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Verify required GitHub secrets exist
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          ENC_PASS: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$ENC_PASS" ]; then
+            echo "Backup secrets (SUPABASE_DB_URL, BACKUP_ENCRYPTION_PASSPHRASE) are not configured yet. Skipping backup safely."
+            exit 0
+          fi
+          echo "READY=true" >> "$GITHUB_ENV"
+
+      - name: Install PostgreSQL client
+        if: env.READY == 'true'
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y postgresql-client openssl
+
+      - name: Dump and encrypt PostgreSQL database
+        if: env.READY == 'true'
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          ENC_PASS: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          STAMP=$(date -u +"%Y%m%d_%H%M%S")
+          OUT_FILE="homigo_backup_${STAMP}.sql.gz.enc"
+          pg_dump "$DB_URL" --no-owner --no-privileges | gzip | openssl enc -aes-256-cbc -pbkdf2 -salt -out "$OUT_FILE" -pass env:ENC_PASS
+          sha256sum "$OUT_FILE" > "${OUT_FILE}.sha256"
+          echo "BACKUP_FILE=$OUT_FILE" >> "$GITHUB_ENV"
+
+      - name: Upload encrypted backup artifact (30-day retention)
+        if: env.READY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: homigo-encrypted-backup-${{ github.run_number }}
+          path: |
+            ${{ env.BACKUP_FILE }}
+            ${{ env.BACKUP_FILE }}.sha256
+          retention-days: 30

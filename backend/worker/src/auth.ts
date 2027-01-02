@@ -39,8 +39,9 @@ export function buildCorsHeaders(request: Request, env: Env): Record<string, str
 
   const headers: Record<string, string> = {
     Vary: "Origin",
-    "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
     "Access-Control-Allow-Headers": "Authorization,Content-Type,X-Access-Purpose",
+    "Access-Control-Expose-Headers": "Content-Disposition,X-Audit-Logged",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
   };

@@ -69,12 +69,32 @@
   - `tests/day1-security.test.mjs`: **6 / 6 PASS** via `node --test`. `tsc -p backend/worker/tsconfig.json --noEmit`: **0 errors**. Secret scan clean.
 - **Existing Phases 1–4 Apps (`/` and `/HTML/`)**: Untouched and preserved.
 
+## Day 2 — Professionals (Doctor & Nurse) & Admin Verification (COMPLETE — Waiting for Approval)
+- **Scope**: Doctor (`PMDC`), Nurse Degree/Diploma (`PNC`), and Admin ONLY. Patient features untouched/deferred.
+- **Database & RLS (`/supabase/`)**:
+  - `migrations/003_day2_professionals_admin.sql` (`consent_records` immutable, `professional_applications`, `registration_fee_payments`, `certificate` & `registration_fee_receipt` doc categories, draft `terms`/`privacy` policies).
+  - `migrations/004_day2_rls.sql` (RLS enabled, `internal_reviewer_note` hidden from applicants, Worker-mediated audit trail).
+  - `tests/day2_rls_test.sql` (`BEGIN ... ROLLBACK` SQL tests 1–5).
+- **Cloudflare Worker API (`/backend/worker/`)**:
+  - `src/day2-validation.ts`, `src/day2-routes.ts`, updated `src/index.ts`/`src/db.ts`/`src/auth.ts`.
+  - Audited preview (`inline` + `Content-Security-Policy: sandbox`) vs download (`attachment`), authorised admin CNIC decrypt with `X-Access-Purpose`, approve/reject/request re-upload, fee verification, and audit log viewer.
+  - `node --test`: **9 / 9 PASS** (Day 1 + Day 2 end-to-end Worker flow). `tsc -p backend/worker/tsconfig.json --noEmit`: **0 errors**.
+- **Web UI (`/app/day2`, `/components/day2/*`, `/lib/day2-api.ts`)**:
+  - Existing `/` and `/HTML/` apps untouched. Official PDF v2.0 colors, EN/UR RTL, light/dark, `sessionStorage` auth, mandatory draft Terms & Privacy consent (`draft-v1.0`), 6 required uploads, inline image/PDF preview & download, audited CNIC decrypt, and Admin Review Console.
+  - `compile_applet`: **Build succeeded**. `lint_applet`: **0 errors / 0 warnings** in all Day 1 & Day 2 files. Secret scan clean.
+- **Test Guide**: `/DAY2_REPORT_AND_TEST_GUIDE.md`.
+
+## Phase 1 (4-Account Foundation) — COMPLETE (Ready to Connect Keys)
+- **Brevo Email Adapter (`/backend/worker/src/email.ts`)**: Server-side transactional email sender with HTML escaping, PII-free templates, `.invalid` skip, and non-blocking admin decision integration in `day2-routes.ts`.
+- **Safe Readiness Check (`/backend/worker/src/config.ts`, `GET /api/health`)**: Returns boolean flags only (`supabaseUrlConfigured`, `supabaseKeysConfigured`, `r2BucketBound`, `cnicEncryptionKeysConfigured`, `allowedOriginConfigured`, `brevoEmailConfigured`) — zero secret values exposed.
+- **GitHub Automation (`.github/workflows/`)**: `phase1-ci.yml` (Worker `tsc` + all `node --test` checks) and `nightly-backup.yml` (encrypted `pg_dump` via AES-256-CBC PBKDF2 + SHA-256 checksum).
+- **Official PDF v2.0 Tokens (`/lib/homigo-v2-tokens.ts`)**: Consolidated `#065664` / `#0A3F44` / `#0D8C93` / `#27B3BC` / `#FF7D43` / `#FEB83C` palette, spacing, and typography tokens ready for Phase 2.
+- **Master Setup & Keys File (`/PHASE1_SETUP_AND_KEYS.md`)**: Single account-by-account guide covering Supabase, Cloudflare, Brevo, and GitHub with copy-paste variable names (zero real secrets).
+
 ## Pending
-- **Day 2 (WAIT FOR USER APPROVAL)**: Connect real auth signup/login, role assignment, provider application submission, and payment proof UI to Supabase + Worker after user verifies Day 1.
-- **Live Cloud Verification**: User needs to run `001_day1_schema.sql`, `002_day1_rls.sql`, `seed_fake.sql`, and `rls_test.sql` in a fresh staging Supabase project and configure Cloudflare Worker + private R2 secrets via `wrangler secret put`.
-- **User One-Time Deployment Setup**:
-  - GitHub Pages: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write**.
-  - Cloudflare Workers Static Assets: verify build command (`npm run build:cf` recommended so `NEXT_EXPORT=true` is always set) and if the `Deploying` step fails again, share the bottom error lines from the Cloudflare build log.
+- **Connect 4 Live Accounts**: Follow `/PHASE1_SETUP_AND_KEYS.md` (run `001`–`004` SQL + RLS tests in Supabase, create private R2 bucket `homigo-care-private-files`, set Worker secrets, verify `/api/health`, add GitHub backup secrets).
+- **Phase 2 (Public Website from PDF v2.0 + HTML v14/v14-1 — zero emojis)**: Wait for user confirmation after connecting keys.
+- **Legal Review**: Replace draft Terms/Privacy text (`draft-v1.0`) with lawyer-approved legal copy before launch.
 
 ## Bugs / Notes
 - `hooks/use-mobile.ts` (untouched starter template file) reports 1 pre-existing `react-hooks/set-state-in-effect` ESLint error; `next.config.ts` skips ESLint during production builds.

@@ -82,3 +82,20 @@ export async function supabaseServiceInsert<T>(
   }
   return (await res.json()) as T[];
 }
+
+export async function supabaseServicePatch<T>(
+  env: Env,
+  table: string,
+  matchQuery: URLSearchParams,
+  payload: Record<string, unknown>
+): Promise<T[]> {
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${table}?${matchQuery.toString()}`, {
+    method: "PATCH",
+    headers: serviceHeaders(env, { Prefer: "return=representation" }),
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error(`Database update failed for ${table} (${res.status})`);
+  }
+  return (await res.json()) as T[];
+}

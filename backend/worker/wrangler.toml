@@ -5,6 +5,7 @@ compatibility_date = "2025-01-01"
 [vars]
 ALLOWED_ORIGIN = "http://localhost:3000"
 MAX_UPLOAD_BYTES = "5242880"
+BREVO_SENDER_NAME = "HOMIGO CARE"
 
 # Bind your PRIVATE R2 bucket (never enable public r2.dev access on this bucket)
 [[r2_buckets]]

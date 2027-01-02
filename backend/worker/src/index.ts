@@ -15,7 +15,6 @@ import {
   buildCorsHeaders,
   hashIpForAudit,
   jsonResponse,
-  type Env,
 } from "./auth.ts";
 import { decryptCnic, encryptCnic, maskCnicLast4 } from "./crypto.ts";
 import { supabaseServiceGet, supabaseServiceInsert, writeAuditLog } from "./db.ts";
@@ -24,17 +23,9 @@ import {
   inspectUploadedBytes,
   sanitizeFilename,
 } from "./file-check.ts";
-
-const VALID_DOC_CATEGORIES = new Set([
-  "cnic_front",
-  "cnic_back",
-  "cv",
-  "license_cert",
-  "degree_diploma",
-  "medical_report",
-  "payment_proof",
-  "profile_photo",
-]);
+import { handleAuthedDay2Routes, handlePublicDay2Routes } from "./day2-routes.ts";
+import { ALLOWED_DOC_CATEGORIES } from "./day2-validation.ts";
+import { getReadinessSummary, type ExtendedEnv } from "./config.ts";
 
 const VALID_HEALTH_RECORD_TYPES = new Set([
   "allergies",
@@ -47,13 +38,13 @@ const VALID_HEALTH_RECORD_TYPES = new Set([
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function maxUploadBytes(env: Env): number {
+function maxUploadBytes(env: ExtendedEnv): number {
   const parsed = Number(env.MAX_UPLOAD_BYTES);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_MAX_UPLOAD_BYTES;
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+const worker = {
+  async fetch(request: Request, env: ExtendedEnv): Promise<Response> {
     const cors = buildCorsHeaders(request, env);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
@@ -64,9 +55,17 @@ export default {
     const ipHash = await hashIpForAudit(request);
 
     try {
-      // 1. Health check (public, zero secrets)
+      // 1. Health & readiness check (public, boolean flags only — zero secrets)
       if (path === "/api/health" && request.method === "GET") {
-        return jsonResponse({ ok: true, service: "homigo-care-api-day1" }, 200, cors);
+        return jsonResponse(
+          {
+            ok: true,
+            service: "homigo-care-api",
+            checks: getReadinessSummary(env),
+          },
+          200,
+          cors
+        );
       }
 
       // 2. Public verified providers list (safe view only)
@@ -85,12 +84,29 @@ export default {
         return jsonResponse({ providers }, 200, cors);
       }
 
+      // 2b. Public Day 2 draft policies (Terms & Privacy w/ version)
+      const publicDay2 = await handlePublicDay2Routes(request, env, path, cors);
+      if (publicDay2) return publicDay2;
+
       // Everything below requires a verified Supabase Auth Bearer token
       const user = await authenticateRequest(request, env);
       if (!user) {
         return jsonResponse({ error: "Authentication required" }, 401, cors, true);
       }
       const primaryRole = user.roles[0] ?? "unassigned";
+
+      // 2c. Authenticated Day 2 routes (professionals & admin)
+      const authedDay2 = await handleAuthedDay2Routes({
+        request,
+        env,
+        path,
+        url,
+        cors,
+        user,
+        primaryRole,
+        ipHash,
+      });
+      if (authedDay2) return authedDay2;
 
       // 3. CNIC save (encrypts before DB write; plain value never stored)
       if (path === "/api/cnic" && request.method === "POST") {
@@ -322,7 +338,7 @@ export default {
         const file = form.get("file");
         const category = String(form.get("category") ?? "").trim();
 
-        if (!VALID_DOC_CATEGORIES.has(category)) {
+        if (!ALLOWED_DOC_CATEGORIES.has(category)) {
           return jsonResponse({ error: "Invalid document category" }, 400, cors, true);
         }
         if (!(file instanceof File)) {
@@ -485,15 +501,21 @@ export default {
           return jsonResponse({ error: "Stored file missing" }, 404, cors, true);
         }
 
+        const mode = url.searchParams.get("mode") === "preview" ? "preview" : "download";
+        const disposition = mode === "preview" ? "inline" : "attachment";
+
         await writeAuditLog(env, {
           actorUserId: user.id,
           actorRole: primaryRole,
-          action: "document_read",
+          action: mode === "preview" ? "document_previewed" : "document_downloaded",
           targetTable: "documents",
           targetId: doc.id,
-          purpose: request.headers.get("X-Access-Purpose")?.slice(0, 120) ?? "authorized_download",
+          purpose:
+            request.headers.get("X-Access-Purpose")?.slice(0, 120) ??
+            (mode === "preview" ? "authorized_preview" : "authorized_download"),
           outcome: "allowed",
           requestIpHash: ipHash,
+          metadata: { mode, owner_user_id: doc.owner_user_id },
         });
 
         const safeDownloadName = sanitizeFilename(doc.original_filename);
@@ -502,9 +524,11 @@ export default {
           headers: {
             ...cors,
             "Content-Type": doc.verified_mime_type ?? "application/octet-stream",
-            "Content-Disposition": `attachment; filename="${safeDownloadName}"`,
+            "Content-Disposition": `${disposition}; filename="${safeDownloadName}"`,
             "Cache-Control": "private, no-store",
             "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "sandbox",
+            "X-Audit-Logged": "true",
           },
         });
       }
@@ -515,3 +539,5 @@ export default {
     }
   },
 };
+
+export default worker;

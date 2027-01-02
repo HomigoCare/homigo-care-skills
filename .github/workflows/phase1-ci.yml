@@ -1,0 +1,31 @@
+name: Phase 1 Security & Backend CI
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "backend/worker/**"
+      - "supabase/**"
+      - ".github/workflows/phase1-ci.yml"
+  pull_request:
+    paths:
+      - "backend/worker/**"
+      - "supabase/**"
+
+jobs:
+  verify-worker-and-rls-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Worker TypeScript check
+        run: npx --yes typescript@5.9.3 -p backend/worker/tsconfig.json --noEmit
+
+      - name: Run Phase 1 & Day 2 security/RLS/email tests
+        run: node --test backend/worker/tests/*.test.mjs
