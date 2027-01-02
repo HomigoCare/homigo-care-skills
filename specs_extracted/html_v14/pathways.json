@@ -1,0 +1,141 @@
+{
+  "nursing": {
+    "icon": "🩺",
+    "tab": "Nurse",
+    "name": "Nursing Community",
+    "line": "Nurses and nursing students",
+    "next": "moving into a nursing specialty",
+    "elig": "Diploma-qualified nurses, BSN, Post-RN and other recognised nursing qualification holders, plus eligible nursing students.",
+    "docs": [
+      "CV / resume",
+      "Nursing qualification or diploma evidence",
+      "Applicable PNMC registration evidence",
+      "Experience letters and relevant specialty certificates, where applicable"
+    ],
+    "community": [
+      "Nursing study circles",
+      "Clinical learning exchange",
+      "Mentorship and career guidance",
+      "Nursing research and event updates"
+    ],
+    "reg": "PNMC registration, where applicable",
+    "qual": "Nursing qualification / diploma",
+    "special": "Area of nursing practice / specialty"
+  },
+  "doctor": {
+    "icon": "⚕️",
+    "tab": "Doctor",
+    "name": "Doctors & Medical Community",
+    "line": "Medical officers, GPs, specialists",
+    "next": "choosing your specialty training",
+    "elig": "Medical graduates and qualified practitioners with applicable professional registration and credentials.",
+    "docs": [
+      "CV / resume",
+      "MBBS or recognised medical qualification",
+      "Applicable PMDC registration evidence",
+      "Specialisation and experience evidence, where applicable"
+    ],
+    "community": [
+      "Medical specialty circles",
+      "Case-based learning discussions",
+      "Research collaboration",
+      "Mentorship and professional events"
+    ],
+    "reg": "PMDC registration, where applicable",
+    "qual": "Medical qualification",
+    "special": "Medical specialty / area of practice"
+  },
+  "allied": {
+    "icon": "🦴",
+    "tab": "Allied",
+    "name": "Allied Health Community",
+    "line": "Physio, lab, radiology, rehab",
+    "next": "building a specialist skill",
+    "elig": "Qualified allied health professionals in recognised disciplines such as physiotherapy, medical laboratory technology, radiology and rehabilitation.",
+    "docs": [
+      "CV / resume",
+      "Relevant allied health qualification",
+      "Applicable professional registration, if required",
+      "Experience and specialty certificates, where applicable"
+    ],
+    "community": [
+      "Discipline-based groups",
+      "Interprofessional learning",
+      "Research and project collaboration",
+      "Training and career opportunities"
+    ],
+    "reg": "Applicable registration / licence",
+    "qual": "Allied health qualification",
+    "special": "Allied health discipline"
+  },
+  "student": {
+    "icon": "🎓",
+    "tab": "Student",
+    "name": "Students & Emerging Professionals",
+    "line": "Students and early-career learners",
+    "next": "finding your first placement",
+    "elig": "Eligible students in recognised healthcare education pathways and early-career applicants meeting programme criteria.",
+    "docs": [
+      "CV / resume",
+      "Education / enrolment evidence",
+      "Top three academic achievements",
+      "One-minute conversational introduction video",
+      "Optional: clinical placement letters, logbooks, internship or training certificates"
+    ],
+    "community": [
+      "Student peer circles",
+      "Clinical placement and internship information",
+      "Mentorship and study support",
+      "Research, scholarship and volunteer opportunities"
+    ],
+    "reg": "Student status / institution",
+    "qual": "Programme and current academic level",
+    "special": "Discipline / programme"
+  },
+  "pharmacy": {
+    "icon": "💊",
+    "tab": "Pharmacist",
+    "name": "Pharmacy Community",
+    "line": "Pharmacists and pharmacy professionals",
+    "next": "moving into clinical pharmacy",
+    "elig": "Qualified pharmacists and other eligible pharmacy professionals with applicable qualification and registration or licensing evidence.",
+    "docs": [
+      "CV / resume",
+      "Pharmacy qualification",
+      "Applicable pharmacist registration / licence",
+      "Relevant experience evidence"
+    ],
+    "community": [
+      "Pharmacy practice discussions",
+      "Medication safety learning",
+      "Professional development",
+      "Research and career connections"
+    ],
+    "reg": "Applicable pharmacist registration / licence",
+    "qual": "Pharmacy qualification",
+    "special": "Pharmacy practice area"
+  },
+  "support": {
+    "icon": "🤝",
+    "tab": "Care support",
+    "name": "Care & Support Professionals",
+    "line": "Care assistants and support roles",
+    "next": "growing in your care role",
+    "elig": "Applicants with relevant training, experience and competencies for defined non-licensed support roles. These are not licensed clinical professions.",
+    "docs": [
+      "CV / resume",
+      "Relevant training or education evidence",
+      "Experience and reference evidence, where applicable",
+      "Role-specific certificates"
+    ],
+    "community": [
+      "Care support peer groups",
+      "Communication and safety learning",
+      "Professional development",
+      "Role and career information"
+    ],
+    "reg": "Relevant training / credential, if applicable",
+    "qual": "Relevant education / training",
+    "special": "Support role / competency area"
+  }
+}

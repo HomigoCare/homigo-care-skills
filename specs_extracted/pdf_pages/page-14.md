@@ -1,0 +1,16 @@
+# PDF Page 14 of 64 — §19.2–19.3 Modules/CI & §20 Database Design (Core Entities)
+
+> Source: `HOMIGO_CARE_COMPLETE_WEBSITE_MASTER_DEVELOPMENT_SPECIFICATION_v2_21e25d23.pdf` (page 14)
+
+## §19.2 Architecture Modules (21+ modular domains)
+- Identity & Access, Profiles, Documents, Applications, Verification, Assessments, Membership, Directory, Community, Programmes, Opportunities, Institutions, Zones & Governance, Service Catalogue, Booking, Professional Operations, Health Passport, Partner Orders, Payments & Ledger, Notifications, Support, CMS, AI Gateway, Analytics, Audit.
+## §19.3 Environments & Release
+- Local, shared dev, staging/UAT (synthetic data only — **never real patient/CNIC data**), production. CI: lint, type-check, unit/integration tests, dependency/secret scans, build, migration check, rollback, feature flags, health checks.
+
+## §20 Database Design and Core Entities (70+ Relational Tables)
+- **§20.1 Identity & Access**: `users`, `user_roles`, `roles`, `permissions`, `role_permissions`, `sessions`, `mfa_methods`, `otp_challenges`, `consents`, `audit_events`, `profiles`, `addresses`, `emergency_contacts`, `family_relationships`, `guardian_authorisations`.
+- **§20.2 Applications & Credentials**: `applications`, `application_answers`, `applicant_achievements`, `applicant_videos`, `documents`, `document_reviews`, `credentials`, `credential_verification_checks`, `employment_records`, `assessments`, `assessment_versions`, `assessment_questions`, `assessment_options`, `assessment_attempts`, `assessment_answers`, `assessment_results`, `appeals`, `membership_records`, `membership_events`, `qr_verification_tokens`.
+- **§20.3 Community & Programmes**: `member_directory_settings`, `posts`, `comments`, `reactions`, `groups`, `group_memberships`, `messages`, `message_reports`, `moderation_actions`, `events`, `event_registrations`, `programmes`, `cohorts`, `programme_applications`, `opportunities`, `opportunity_applications`, `research_projects`, `resources`, `mentorship_matches`, `volunteer_assignments`.
+- **§20.4 Healthcare & Partner Domains**: `patients`, `patient_family_links`, `health_passports`, `health_conditions`, `allergies`, `medications`, `vitals`, `clinical_documents`, `health_access_grants`, `health_access_logs`, `service_catalogue`, `professionals`, `professional_services`, `availability_slots`, `service_zones`, `bookings`, `booking_items`, `booking_events`, `assignments`, `visit_checklists`, `clinical_notes`, `prescriptions`, `lab_orders`, `lab_results`, `medicine_orders`, `equipment_rentals`, `supply_requests`, `supply_items`, `receipts`.
+- **§20.5 Finance & Communications**: `price_rules`, `commission_rules`, `payment_intents`, `payments`, `refunds`, `ledger_accounts`, `ledger_entries`, `wallet_accounts`, `wallet_transactions`, `payouts`, `settlements`, `invoices`, `referral_codes`, `referral_events`, `reward_rules`, `reward_transactions`, `notifications`, `notification_preferences`, `message_templates`, `support_tickets`, `ticket_messages`, `feedback_submissions`.
+- **§20.6 Data Integrity**: Stable PKs, FKs, unique/check constraints, integer minor units for money + explicit currency, UTC timestamps, soft deletion / controlled anonymisation, immutable audit & ledger.

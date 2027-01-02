@@ -1,0 +1,60 @@
+{
+  "values_flip_cards": [
+    [
+      "🔗",
+      "Connect",
+      "Find peers, professional circles and communities across disciplines."
+    ],
+    [
+      "📚",
+      "Learn",
+      "Share knowledge, use learning resources and connect with mentors."
+    ],
+    [
+      "🔍",
+      "Discover",
+      "Explore opportunities, training and professional development."
+    ],
+    [
+      "🌱",
+      "Contribute",
+      "Join discussions, initiatives and shared improvement."
+    ]
+  ],
+  "promise_pills": [
+    [
+      "🛡️ Patient privacy",
+      "Never share identifiable patient details in community discussions."
+    ],
+    [
+      "✅ Credential review",
+      "Applications are checked against applicable professional and regulatory requirements."
+    ],
+    [
+      "🤲 Respect",
+      "Each profession keeps its own identity and requirements. Conversations stay respectful and evidence-informed."
+    ],
+    [
+      "📏 Clear role boundaries",
+      "Support roles are not represented as licensed clinical professions."
+    ]
+  ],
+  "join_steps": [
+    [
+      "Choose",
+      "Pick nursing, medicine, allied health, student, pharmacy or care support."
+    ],
+    [
+      "Apply",
+      "Add your details, education, experience and the documents for your category."
+    ],
+    [
+      "Review",
+      "Credentials are checked against applicable requirements. You may be asked for more information."
+    ],
+    [
+      "Join in",
+      "Eligible applicants go through onboarding and get access that matches their membership status."
+    ]
+  ]
+}
