@@ -1,0 +1,21 @@
+name = "homigo-care-api-day1"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "http://localhost:3000"
+MAX_UPLOAD_BYTES = "5242880"
+
+# Bind your PRIVATE R2 bucket (never enable public r2.dev access on this bucket)
+[[r2_buckets]]
+binding = "PRIVATE_FILES_BUCKET"
+bucket_name = "homigo-care-private-files"
+
+# Secrets MUST be added via `wrangler secret put <NAME>` (never committed here):
+# - SUPABASE_URL
+# - SUPABASE_ANON_KEY
+# - SUPABASE_SERVICE_ROLE_KEY
+# - CNIC_ENCRYPTION_KEY_BASE64   (32 random bytes, base64 encoded)
+# - CNIC_HMAC_KEY_BASE64         (32 random bytes, base64 encoded)
+# - BREVO_API_KEY
+# - BREVO_SENDER_EMAIL

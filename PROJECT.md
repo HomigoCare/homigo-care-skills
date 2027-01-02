@@ -55,8 +55,23 @@
     - Next.js (`1440x900`): Doctor signup + license/receipt upload → Admin first-run setup → `licNw: [64]`, `rcptNw: [64]`, `Approve`, `Verify`, fee update to `3500`, policy edit (`Updated Terms EN in Next.js Phase 4.`), safe JSON download (`auditCount: 4`, zero `pinHash`/`salt`/`recoveryCode` + masked phone/email) → Doctor `Fee & Verify` tab showed live `PKR 3,500` → **0 horizontal overflow** across all 4 tabs → **0 console errors**.
 - **Deployment Config**: GitHub Pages workflow (`.github/workflows/deploy-html.yml`) for `/HTML/` and Cloudflare Workers Static Assets (`wrangler.toml`, `next.config.ts` static export, `package.json` `build:cf`, `public/_headers`) for root Next.js.
 
+## Day 1 — Live Backend & Security Foundation (COMPLETE — Waiting for Day 2 Approval)
+- **Specs & Reports Saved**:
+  - `/specs_extracted/html_v14_1/` (`overview.md`, `diff-vs-v14.md`, `new-sections-source.md`, `tokens-and-styles.css`, `emojis-found.md`) — honest extraction & diff of `HOMIGO_CARE_interactive_v14-1_49a1274d.html` (`172,524` bytes, `559` lines, `9` sections, `79` emojis, legacy palette, zero backend).
+  - `/DAY1_REPORT_AND_V14_1_DIFF.md` — full Day 1 check guide, rule mapping, and `v14-1` comparison.
+- **Database & RLS (`/supabase/`)**:
+  - `migrations/001_day1_schema.sql`: Core MVP tables (`user_roles`, `profiles`, `provider_profiles`, `cnic_records` encrypted-only, `patient_health_records`, `documents`, `bookings`, `payment_submissions`, `fee_config`, `policies`, `audit_logs` immutable), safe `public_providers` view, anti-escalation triggers. Chat tables deferred per Rule #7.
+  - `migrations/002_day1_rls.sql`: RLS enabled on all 11 tables; direct browser access revoked and denied on `cnic_records`, `patient_health_records`, `documents`; column-level safe UPDATE grants on `profiles`/`provider_profiles`.
+  - `seed_fake.sql`: 100% synthetic test data only (`.invalid` emails, fake encrypted placeholders).
+  - `tests/rls_test.sql`: Transactional (`BEGIN ... ROLLBACK`) Postgres RLS verification suite (`Tests 1–8b`).
+- **Cloudflare Worker Security API (`/backend/worker/`)**:
+  - `src/crypto.ts` (AES-256-GCM + HMAC-SHA256 blind hash + CNIC masking), `src/file-check.ts` (magic-byte + real size + extension + SHA-256 verifier), `src/auth.ts` (Bearer JWT verification, authoritative `user_roles` lookup, strict origin CORS), `src/db.ts` (service-role helper + mandatory audit logger), `src/index.ts` (encrypted CNIC, Worker-only health records, private R2 upload with post-upload re-check & delete-on-reject, safe provider listing).
+  - `tests/day1-security.test.mjs`: **6 / 6 PASS** via `node --test`. `tsc -p backend/worker/tsconfig.json --noEmit`: **0 errors**. Secret scan clean.
+- **Existing Phases 1–4 Apps (`/` and `/HTML/`)**: Untouched and preserved.
+
 ## Pending
-- **Optional Next Phase (Live Backend / Cloud Sync)**: Move offline `localStorage` + IndexedDB state to real server/database storage, real SMS/email OTP, live payment gateway verification, and multi-device sync when ready.
+- **Day 2 (WAIT FOR USER APPROVAL)**: Connect real auth signup/login, role assignment, provider application submission, and payment proof UI to Supabase + Worker after user verifies Day 1.
+- **Live Cloud Verification**: User needs to run `001_day1_schema.sql`, `002_day1_rls.sql`, `seed_fake.sql`, and `rls_test.sql` in a fresh staging Supabase project and configure Cloudflare Worker + private R2 secrets via `wrangler secret put`.
 - **User One-Time Deployment Setup**:
   - GitHub Pages: **Settings → Pages → Source: GitHub Actions** and **Settings → Actions → Workflow permissions: Read and write**.
   - Cloudflare Workers Static Assets: verify build command (`npm run build:cf` recommended so `NEXT_EXPORT=true` is always set) and if the `Deploying` step fails again, share the bottom error lines from the Cloudflare build log.

@@ -1,0 +1,13 @@
+{
+  "name": "homigo-care-worker-day1",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test:security": "node --test tests/day1-security.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
