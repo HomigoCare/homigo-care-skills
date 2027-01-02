@@ -3,9 +3,15 @@
 .p-shell {
   display: grid;
   gap: 1.25rem;
-  padding-bottom: 4.5rem;
+  padding-bottom: 0.5rem;
   min-width: 0;
   max-width: 100%;
+}
+
+@media (max-width: 47.99rem) {
+  body:has(.p-tabs) .app-footer {
+    padding-bottom: calc(5rem + var(--sab));
+  }
 }
 
 .p-shell > * {
