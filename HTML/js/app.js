@@ -26,6 +26,7 @@ import {
   getSession,
   setSession,
   clearSession,
+  getPolicies,
   getStorageReadyState,
 } from './store.js';
 import {
@@ -783,7 +784,7 @@ function renderHomeScreen() {
                   </span>
                 </div>
                 <div class="kv-row">
-                  <span class="kv-key">IndexedDB (Phase 2–4 media)</span>
+                  <span class="kv-key">IndexedDB media storage</span>
                   <span class="kv-val" style="color:${storage.indexedDB ? 'var(--ok-text)' : 'var(--err-text)'};">
                     ${storage.indexedDB ? t(state.lang, 'storageReady') : t(state.lang, 'storageUnavailable')}
                   </span>
@@ -884,11 +885,18 @@ function renderModal() {
     `;
   } else if (state.modal === 'policy') {
     title = t(state.lang, 'policyTitle');
+    const livePolicies = getPolicies();
     bodyHtml = `<div class="modal-sections">
       ${t(state.lang, 'policySections').map((s) => `
         <div class="modal-section">
           <h3>${escapeHtml(s.title)}</h3>
           <p>${escapeHtml(s.body)}</p>
+        </div>
+      `).join('')}
+      ${livePolicies.map((p) => `
+        <div class="modal-section">
+          <h3>${escapeHtml(state.lang === 'ur' ? p.titleUr : p.titleEn)}</h3>
+          <p>${escapeHtml(state.lang === 'ur' ? p.bodyUr : p.bodyEn)}</p>
         </div>
       `).join('')}
     </div>`;

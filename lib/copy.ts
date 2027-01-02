@@ -41,13 +41,6 @@ export const COPY = {
     proNurseSub: 'Nursing & elder care',
     proAdmin: 'Admin',
     proAdminSub: 'Approvals & controls',
-    roadmapTitle: 'Next.js roadmap',
-    roadmap: [
-      { title: 'Phase 1 · Modern Web Shell & Auth', note: 'Ready', done: true },
-      { title: 'Phase 2 · Patient Panel & Passport', note: 'Ready', done: true },
-      { title: 'Phase 3 · Doctor & Nurse Workspaces', note: 'Next', done: false },
-      { title: 'Phase 4 · Admin, AI Training & Backend Sync', note: 'Planned', done: false },
-    ],
     guideTitle: 'Quick guide',
     guideItems: [
       { title: 'Offline accounts', body: 'Register with phone + PIN. OTP shows locally for testing.' },
@@ -154,13 +147,6 @@ export const COPY = {
     proNurseSub: 'نرسنگ اور بزرگ دیکھ بھال',
     proAdmin: 'ایڈمن',
     proAdminSub: 'منظوری اور کنٹرول',
-    roadmapTitle: 'Next.js روڈ میپ',
-    roadmap: [
-      { title: 'فیز 1 · جدید ویب شیل اور لاگ اِن', note: 'تیار', done: true },
-      { title: 'فیز 2 · پیشنٹ پینل اور پاسپورٹ', note: 'تیار', done: true },
-      { title: 'فیز 3 · ڈاکٹر اور نرس ورک اسپیس', note: 'اگلا', done: false },
-      { title: 'فیز 4 · ایڈمن، AI اور بیک اینڈ سنک', note: 'منصوبہ', done: false },
-    ],
     guideTitle: 'فوری گائیڈ',
     guideItems: [
       { title: 'آف لائن اکاؤنٹس', body: 'فون اور PIN سے اکاؤنٹ بنائیں، OTP اسکرین پر دکھتا ہے۔' },

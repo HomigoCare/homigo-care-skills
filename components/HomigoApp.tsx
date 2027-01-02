@@ -13,12 +13,11 @@ import {
   Moon,
   Sun,
   Globe,
-  CheckCircle2,
-  Clock,
   Type,
   X,
 } from 'lucide-react';
 import { computeCounts, type LocalUser, type UserRole } from '@/lib/auth-core';
+import { getPolicies } from '@/lib/admin-store';
 import { clearSession, findUserById, getPrefs, getSession, getUsers, savePrefs } from '@/lib/local-store';
 import {
   DEFAULT_FONT_EN,
@@ -411,62 +410,35 @@ export default function HomigoApp() {
               </div>
             </section>
 
-            {/* Roles Strip + Roadmap */}
+            {/* Roles Strip */}
             <section id="roles" className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14 border-t border-[#d4e0e2] dark:border-[#21373e]">
-              <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <div className="lg:col-span-7">
-                  <h2 className={lang === 'ur' ? 'text-[1.45rem] sm:text-[1.8rem] font-bold leading-[1.9]' : 'text-2xl sm:text-[2rem] font-bold tracking-[-0.025em]'}>
-                    {t.rolesTitle}
-                  </h2>
-                  <p className={`text-sm text-[#4b6065] dark:text-[#9eb3b8] mt-1 ${lang === 'ur' ? 'leading-[1.8]' : ''}`}>
-                    {t.rolesSub}
-                  </p>
-                  <div className="mt-6 grid sm:grid-cols-2 gap-3">
-                    {rolesMeta.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => openRole(item.id)}
-                        className="group text-start rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] hover:border-[#0b5764] dark:hover:border-[#32a6b8] p-4 sm:p-5 transition-colors flex items-center gap-3.5 min-h-[76px] cursor-pointer"
-                      >
-                        <span className="w-11 h-11 rounded-xl bg-[#e3f0f2] dark:bg-[#14323a] text-[#0b5764] dark:text-[#5ad2e3] flex items-center justify-center shrink-0">
-                          {item.icon}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={`block font-bold text-[#0e2024] dark:text-white ${lang === 'ur' ? 'text-[14px] leading-[1.75] font-ur-editorial' : 'text-[14px]'}`}>
-                            {item.title}
-                          </span>
-                          <span className="block text-xs text-[#4b6065] dark:text-[#9eb3b8] mt-0.5 leading-snug">
-                            {item.sub}
-                          </span>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] p-5 sm:p-6">
-                  <h3 className={lang === 'ur' ? 'text-base sm:text-lg font-bold leading-[1.85]' : 'text-lg font-bold'}>
-                    {t.roadmapTitle}
-                  </h3>
-                  <ul className="mt-3 divide-y divide-[#e4ecef] dark:divide-[#1a2f35]">
-                    {t.roadmap.map((r) => (
-                      <li key={r.title} className="py-3 flex items-center justify-between gap-3 text-[13px] sm:text-sm">
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          {r.done ? (
-                            <CheckCircle2 className="w-4 h-4 text-[#116244] dark:text-[#6cd6ab] shrink-0" />
-                          ) : (
-                            <Clock className="w-4 h-4 text-[#5b7177] dark:text-[#8ea5ab] shrink-0" />
-                          )}
-                          <span className="min-w-0 leading-snug">{r.title}</span>
-                        </span>
-                        <span className="text-xs font-medium text-[#4b6065] dark:text-[#9eb3b8] whitespace-nowrap shrink-0">
-                          {r.note}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <h2 className={lang === 'ur' ? 'text-[1.45rem] sm:text-[1.8rem] font-bold leading-[1.9]' : 'text-2xl sm:text-[2rem] font-bold tracking-[-0.025em]'}>
+                {t.rolesTitle}
+              </h2>
+              <p className={`text-sm text-[#4b6065] dark:text-[#9eb3b8] mt-1 ${lang === 'ur' ? 'leading-[1.8]' : ''}`}>
+                {t.rolesSub}
+              </p>
+              <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {rolesMeta.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => openRole(item.id)}
+                    className="group text-start rounded-2xl border border-[#d4e0e2] dark:border-[#21373e] bg-white dark:bg-[#0d1c20] hover:border-[#0b5764] dark:hover:border-[#32a6b8] p-4 sm:p-5 transition-colors flex items-center gap-3.5 min-h-[82px] cursor-pointer"
+                  >
+                    <span className="w-11 h-11 rounded-xl bg-[#e3f0f2] dark:bg-[#14323a] text-[#0b5764] dark:text-[#5ad2e3] flex items-center justify-center shrink-0">
+                      {item.icon}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block font-bold text-[#0e2024] dark:text-white ${lang === 'ur' ? 'text-[14px] leading-[1.75] font-ur-editorial' : 'text-[14px]'}`}>
+                        {item.title}
+                      </span>
+                      <span className="block text-xs text-[#4b6065] dark:text-[#9eb3b8] mt-0.5 leading-snug">
+                        {item.sub}
+                      </span>
+                    </span>
+                  </button>
+                ))}
               </div>
             </section>
           </>
@@ -527,7 +499,7 @@ export default function HomigoApp() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl bg-white dark:bg-[#0d1c20] border border-[#d4e0e2] dark:border-[#21373e] p-6 grid gap-4"
+              className="w-full max-w-lg max-h-[84vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0d1c20] border border-[#d4e0e2] dark:border-[#21373e] p-6 grid gap-4"
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-bold">
@@ -549,6 +521,18 @@ export default function HomigoApp() {
                     <p className="text-sm text-[#4b6065] dark:text-[#9eb3b8] mt-0.5">{it.body}</p>
                   </div>
                 ))}
+                {infoModal === 'policy' && (
+                  <div className="pt-3 mt-1 border-t border-[#e4ecef] dark:border-[#1a2f35] grid gap-3">
+                    {getPolicies().map((p) => (
+                      <div key={p.key}>
+                        <h3 className="text-sm font-bold">{lang === 'ur' ? p.titleUr : p.titleEn}</h3>
+                        <p className={`text-sm text-[#4b6065] dark:text-[#9eb3b8] mt-0.5 ${lang === 'ur' ? 'leading-[1.8]' : ''}`}>
+                          {lang === 'ur' ? p.bodyUr : p.bodyEn}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>

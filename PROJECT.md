@@ -45,6 +45,7 @@
   - **Bilingual Policy CMS**: Editable EN/UR `terms`, `privacy`, `verification`, and `emergency` policies with per-policy `Save` and `Reset defaults`.
   - **Guides, Audit Log & Safe JSON Export**: Role-by-role quick guides (`Patient`, `Doctor`, `Nurse`, `Admin`), live timestamped audit log, and sanitized JSON backup download that masks phone/email and strips `pinHash`, `salt`, and `recoveryCode`.
   - **HTML Fixes Caught During Phase 4 Verification**: Removed duplicate `getAuditLog()` declaration in `HTML/js/store.js`, removed unused `computeDashboardCounts` import in `HTML/js/app.js`, and added `action || type` / `createdAt || at` fallback in `HTML/js/admin-ui.js` so legacy auth events render cleanly alongside Admin audit entries.
+  - **Final Polish — Roadmap Removed & Live Public Policies**: Removed the `"Next.js roadmap"` card and copy from `components/HomigoApp.tsx` + `lib/copy.ts` (expanded `"Choose your path"` to a balanced 4-column desktop grid); removed stale `Phase 2–4` / `phaseRoadmapTitle` / `phaseItems` strings from `HTML/js/app.js` and `HTML/js/i18n.js`; connected the public footer `Security` modal in both apps to live `getPolicies()` so Admin CMS edits appear immediately.
 - **Automated Verification**:
   - HTML unit tests (`core.test.mjs`, `patient.test.mjs`, `provider.test.mjs`, `admin.test.mjs`): **16/16 pass**.
   - Next.js TS unit tests (`auth-core.test.ts`, `fonts.test.ts`, `patient-core.test.ts`, `provider-core.test.ts`, `admin-core.test.ts`): **26/26 pass** (Total **42/42 pass**).

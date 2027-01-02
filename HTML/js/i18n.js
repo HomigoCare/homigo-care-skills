@@ -107,7 +107,7 @@ export const DICT = {
     submitAdminSetup: 'Create admin',
     forgotPin: 'Forgot PIN?',
     switchRole: 'Roles',
-    proFeeNote: 'Verification fee applies in Phase 3.',
+    proFeeNote: 'Verification fee applies during account review.',
     patientFreeNote: 'Free patient account · 7-day Passport trial.',
 
     // OTP
@@ -175,30 +175,6 @@ export const DICT = {
     metricAdmins: 'Admins',
     metricTotal: 'Total',
     metricPending: 'Pending',
-    phaseRoadmapTitle: 'Modules',
-    phaseItems: {
-      patient: [
-        { label: 'Auth, demo OTP & recovery', status: 'Ready', done: true },
-        { label: 'Intake form, CNIC & doctor search', status: 'Ready', done: true },
-        { label: 'Booking, voice chat & local AI', status: 'Ready', done: true },
-        { label: 'Health Passport card & QR', status: 'Ready', done: true },
-      ],
-      doctor: [
-        { label: 'Portal auth & recovery', status: 'Ready', done: true },
-        { label: 'Licenses & payment review', status: 'Phase 3', done: false },
-        { label: 'Services & patient requests', status: 'Phase 3', done: false },
-      ],
-      nurse: [
-        { label: 'Portal auth & recovery', status: 'Ready', done: true },
-        { label: 'Credentials & payment review', status: 'Phase 3', done: false },
-        { label: 'Home visits & chat', status: 'Phase 3', done: false },
-      ],
-      admin: [
-        { label: 'Admin setup & real counts', status: 'Ready', done: true },
-        { label: 'Approvals, fees & payments', status: 'Phase 4', done: false },
-        { label: 'Local AI training & guides', status: 'Phase 4', done: false },
-      ],
-    },
     storageTitle: 'Storage',
     storageReady: 'Ready',
     storageUnavailable: 'Unavailable',
@@ -330,7 +306,7 @@ export const DICT = {
     submitAdminSetup: 'ایڈمن بنائیں',
     forgotPin: 'PIN بھول گئے؟',
     switchRole: 'رولز',
-    proFeeNote: 'فیز 3 میں تصدیقی فیس لاگو ہوگی۔',
+    proFeeNote: 'اکاؤنٹ کی تصدیق کے دوران فیس لاگو ہوگی۔',
     patientFreeNote: 'مفت اکاؤنٹ · 7 دن پاسپورٹ ٹرائل۔',
 
     // OTP
@@ -398,30 +374,6 @@ export const DICT = {
     metricAdmins: 'ایڈمنز',
     metricTotal: 'کل',
     metricPending: 'پینڈنگ',
-    phaseRoadmapTitle: 'ماڈیولز',
-    phaseItems: {
-      patient: [
-        { label: 'لاگ اِن، OTP اور ریکوری', status: 'تیار', done: true },
-        { label: 'فارم، CNIC اور تلاش', status: 'تیار', done: true },
-        { label: 'بکنگ، وائس چیٹ اور AI', status: 'تیار', done: true },
-        { label: 'ہیلتھ پاسپورٹ اور QR', status: 'تیار', done: true },
-      ],
-      doctor: [
-        { label: 'پورٹل لاگ اِن و ریکوری', status: 'تیار', done: true },
-        { label: 'اسناد اور پیمنٹ ریویو', status: 'فیز 3', done: false },
-        { label: 'سروسز اور ریکویسٹس', status: 'فیز 3', done: false },
-      ],
-      nurse: [
-        { label: 'پورٹل لاگ اِن و ریکوری', status: 'تیار', done: true },
-        { label: 'اسناد اور پیمنٹ ریویو', status: 'فیز 3', done: false },
-        { label: 'ہوم وزٹس اور چیٹ', status: 'فیز 3', done: false },
-      ],
-      admin: [
-        { label: 'ایڈمن سیٹ اپ و حقیقی گنتی', status: 'تیار', done: true },
-        { label: 'منظوری، فیس اور پیمنٹس', status: 'فیز 4', done: false },
-        { label: 'لوکل AI ٹریننگ و گائیڈز', status: 'فیز 4', done: false },
-      ],
-    },
     storageTitle: 'اسٹوریج',
     storageReady: 'دستیاب',
     storageUnavailable: 'بند',
